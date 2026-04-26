@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: coopmarket-db
+    environment:
+      POSTGRES_DB: coopmarket
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  # api:
+  #   build:
+  #     context: ./coopmarket-api
+  #     dockerfile: Dockerfile
+  #   container_name: coopmarket-api
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   environment:
+  #     DB_HOST: postgres
+  #     DB_USER: ${DB_USER:-postgres}
+  #     DB_PASS: ${DB_PASS:-postgres}
+  #     JWT_SECRET: ${JWT_SECRET:-coopmarket-default-secret-key-change-in-production-min-32-chars}
+  #     OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-placeholder}
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - ./coopmarket-api/uploads:/app/uploads
+
+volumes:
+  pgdata:
