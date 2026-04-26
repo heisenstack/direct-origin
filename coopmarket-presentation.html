@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoopMarket — Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --linen: #F9F4ED;
+            --linen2: #EFE8DC;
+            --ink: #1E1209;
+            --ink2: #3D2A16;
+            --clay: #B85C34;
+            --clay-lt: #D97B50;
+            --olive: #4F5E22;
+            --olive-lt: #728A32;
+            --gold: #C8821A;
+            --sand: #D9CEBA;
+            --cream: #FDF9F5;
+            --warm-dk: #2C1A0E;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--linen);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .reveal {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            font-family: 'Manrope', sans-serif;
+            color: var(--ink);
+        }
+
+        .reveal .slides {
+            width: 100vw !important;
+            height: 100vh !important;
+            text-align: left;
+        }
+
+        .reveal .slides section {
+            width: 100vw !important;
+            height: 100vh !important;
+            background: transparent;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3 {
+            font-family: 'Playfair Display', serif;
+            text-transform: none;
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .reveal h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+        }
+
+        .reveal h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .reveal h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .reveal p,
+        .reveal li {
+            font-size: 1rem;
+            color: var(--ink2);
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .reveal strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .reveal .progress {
+            background: var(--linen2);
+        }
+
+        .reveal .progress span {
+            background: var(--clay);
+        }
+
+        .reveal .controls button {
+            color: var(--clay);
+        }
+
+        .reveal .slide-number {
+            color: var(--sand);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            background: transparent;
+        }
+
+        /* ── SLIDE BASE ── */
+        .si {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: var(--linen);
+        }
+
+        /* ── MOROCCAN PATTERN SVG (background motif) ── */
+        .motif {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* ── THICK BORDER ACCENT (left stripe) ── */
+        .stripe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: var(--clay);
+        }
+
+        .stripe-olive {
+            background: var(--olive);
+        }
+
+        .stripe-gold {
+            background: var(--gold);
+        }
+
+        /* ── FULL-BLEED COLOUR PANEL ── */
+        .panel-ink {
+            background: var(--ink);
+        }
+
+        .panel-clay {
+            background: var(--clay);
+        }
+
+        .panel-olive {
+            background: var(--olive);
+        }
+
+        .panel-linen {
+            background: var(--linen);
+        }
+
+        .panel-cream {
+            background: var(--cream);
+        }
+
+        .panel-linen2 {
+            background: var(--linen2);
+        }
+
+        /* ── TYPOGRAPHY UTILS ── */
+        .t-ink {
+            color: var(--ink) !important;
+        }
+
+        .t-cream {
+            color: var(--cream) !important;
+        }
+
+        .t-clay {
+            color: var(--clay) !important;
+        }
+
+        .t-olive {
+            color: var(--olive) !important;
+        }
+
+        .t-gold {
+            color: var(--gold) !important;
+        }
+
+        .t-sand {
+            color: var(--sand) !important;
+        }
+
+        .t-muted {
+            color: var(--sand) !important;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+        }
+
+        .italic {
+            font-style: italic;
+        }
+
+        /* ── OVERLINE / EYEBROW ── */
+        .eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--clay);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--clay);
+        }
+
+        .eyebrow-light {
+            color: rgba(253, 249, 245, 0.6);
+        }
+
+        .eyebrow-light::before {
+            background: rgba(253, 249, 245, 0.4);
+        }
+
+        .eyebrow-olive {
+            color: var(--olive);
+        }
+
+        .eyebrow-olive::before {
+            background: var(--olive);
+        }
+
+        /* ── BIG NUMBER ── */
+        .big-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        /* ── FLAT CARD ── */
+        .fcard {
+            background: var(--cream);
+            border: 1.5px solid var(--sand);
+            border-radius: 4px;
+            padding: 20px 22px;
+        }
+
+        .fcard-ink {
+            background: var(--ink2);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .fcard-clay {
+            background: var(--clay);
+            border-color: transparent;
+        }
+
+        .fcard-olive {
+            background: var(--olive);
+            border-color: transparent;
+        }
+
+        .fcard-linen {
+            background: var(--linen2);
+            border-color: var(--sand);
+        }
+
+        .fcard-outline {
+            background: transparent;
+            border: 1.5px solid rgba(253, 249, 245, 0.15);
+        }
+
+        /* ── TAG / LABEL ── */
+        .tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 2px;
+            background: var(--linen2);
+            color: var(--ink2);
+            border: 1px solid var(--sand);
+        }
+
+        .tag-clay {
+            background: var(--clay);
+            color: var(--cream);
+            border-color: transparent;
+        }
+
+        .tag-olive {
+            background: var(--olive);
+            color: var(--cream);
+            border-color: transparent;
+        }
+
+        .tag-gold {
+            background: var(--gold);
+            color: var(--cream);
+            border-color: transparent;
+        }
+
+        .tag-ink {
+            background: var(--ink);
+            color: var(--cream);
+            border-color: transparent;
+        }
+
+        .tag-outline-light {
+            background: transparent;
+            color: var(--cream);
+            border-color: rgba(253, 249, 245, 0.35);
+        }
+
+        /* ── DIVIDER ── */
+        .rule {
+            height: 1px;
+            background: var(--sand);
+        }
+
+        .rule-light {
+            height: 1px;
+            background: rgba(253, 249, 245, 0.15);
+        }
+
+        .rule-thick-clay {
+            height: 3px;
+            background: var(--clay);
+            border-radius: 2px;
+        }
+
+        /* ── TABLE ── */
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tbl th {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--sand);
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(253, 249, 245, 0.12);
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .tbl th.hl {
+            color: var(--clay-lt);
+            border-color: var(--clay);
+        }
+
+        .tbl td {
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            color: rgba(253, 249, 245, 0.65);
+            border-bottom: 1px solid rgba(253, 249, 245, 0.08);
+        }
+
+        .tbl td.hl {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .tbl tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tbl-light th {
+            color: var(--ink2);
+            border-bottom-color: var(--sand);
+        }
+
+        .tbl-light th.hl {
+            color: var(--clay);
+            border-color: var(--clay);
+        }
+
+        .tbl-light td {
+            color: var(--ink2);
+            border-bottom-color: var(--linen2);
+        }
+
+        .tbl-light td.hl {
+            color: var(--ink);
+            background: rgba(184, 92, 52, 0.06);
+        }
+
+        .tbl-light tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── LAYOUT ── */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100%;
+        }
+
+        .split-4060 {
+            grid-template-columns: 40% 60%;
+        }
+
+        .split-6040 {
+            grid-template-columns: 60% 40%;
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pad {
+            padding: 48px 56px;
+        }
+
+        .pad-sm {
+            padding: 32px 40px;
+        }
+
+        .pad-lg {
+            padding: 56px 68px;
+        }
+
+        .gap-sm {
+            gap: 8px;
+        }
+
+        .gap-md {
+            gap: 14px;
+        }
+
+        .gap-lg {
+            gap: 22px;
+        }
+
+        .gap-xl {
+            gap: 32px;
+        }
+
+        .mt-sm {
+            margin-top: 8px;
+        }
+
+        .mt-md {
+            margin-top: 14px;
+        }
+
+        .mt-lg {
+            margin-top: 24px;
+        }
+
+        .mt-xl {
+            margin-top: 40px;
+        }
+
+        .mb-sm {
+            margin-bottom: 8px;
+        }
+
+        .mb-md {
+            margin-bottom: 14px;
+        }
+
+        .mb-lg {
+            margin-bottom: 24px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-row {
+            flex-direction: row;
+        }
+
+        .items-c {
+            align-items: center;
+        }
+
+        .items-s {
+            align-items: flex-start;
+        }
+
+        .jc-between {
+            justify-content: space-between;
+        }
+
+        .jc-center {
+            justify-content: center;
+        }
+
+        .fill {
+            flex: 1;
+        }
+
+        .w100 {
+            width: 100%;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .chart-box {
+            position: relative;
+            width: 100%;
+        }
+
+        /* ── NUMBER ROW ── */
+        .num-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--linen2);
+        }
+
+        .num-row:last-child {
+            border-bottom: none;
+        }
+
+        .num-idx {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--sand);
+            min-width: 24px;
+        }
+
+        /* ── STAT BLOCK ── */
+        .stat-block {
+            padding: 20px 22px;
+            border-left: 3px solid var(--clay);
+        }
+
+        .stat-block.olive {
+            border-color: var(--olive);
+        }
+
+        .stat-block.gold {
+            border-color: var(--gold);
+        }
+
+        /* ── TIMELINE HORIZONTAL ── */
+        .htl {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .htl::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--clay), var(--gold), var(--olive));
+            z-index: 0;
+        }
+
+        .htl-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 12px;
+        }
+
+        .htl-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            border: 2px solid;
+            flex-shrink: 0;
+            margin-bottom: 14px;
+        }
+
+        .htl-dot.d1 {
+            background: var(--clay);
+            border-color: var(--clay);
+            color: var(--cream);
+        }
+
+        .htl-dot.d2 {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--cream);
+        }
+
+        .htl-dot.d3 {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--cream);
+        }
+
+        /* ── BMC FLAT ── */
+        .bmc-row-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .bmc-cell {
+            background: var(--linen2);
+            border: 1.5px solid var(--sand);
+            border-radius: 3px;
+            padding: 13px 14px;
+        }
+
+        .bmc-cell.vp-cell {
+            background: var(--ink);
+            border-color: var(--clay);
+        }
+
+        .bmc-cell.cost-cell {
+            background: rgba(184, 92, 52, 0.07);
+            border-color: rgba(184, 92, 52, 0.3);
+        }
+
+        .bmc-cell.rev-cell {
+            background: rgba(79, 94, 34, 0.07);
+            border-color: rgba(79, 94, 34, 0.3);
+        }
+
+        .bmc-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--clay);
+            font-weight: 500;
+            margin-bottom: 9px;
+        }
+
+        .bmc-cell.vp-cell .bmc-label {
+            color: var(--clay-lt);
+        }
+
+        .bmc-cell.cost-cell .bmc-label {
+            color: var(--clay);
+        }
+
+        .bmc-cell.rev-cell .bmc-label {
+            color: var(--olive);
+        }
+
+        .bmc-list-flat {
+            list-style: none;
+            font-size: 0.78rem;
+            color: var(--ink2);
+            line-height: 1.75;
+        }
+
+        .bmc-list-flat li {
+            padding-left: 10px;
+            position: relative;
+        }
+
+        .bmc-list-flat li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--sand);
+            font-size: 0.6rem;
+        }
+
+        .bmc-cell.vp-cell .bmc-list-flat {
+            color: rgba(253, 249, 245, 0.75);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes growUp {
+            from {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+
+            to {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+        }
+
+        @keyframes barGrow {
+            from {
+                width: 0;
+            }
+
+            to {}
+        }
+
+        @keyframes numCount {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes strokeDraw {
+            from {
+                stroke-dashoffset: 1000;
+            }
+
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .ar .fu {
+            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .ar .fi {
+            animation: fadeIn 0.6s ease both;
+        }
+
+        .ar .sr {
+            animation: slideRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .ar .sl {
+            animation: slideLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .ar .bar-grows {
+            animation: barGrow 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .d1 {
+            animation-delay: 0.06s !important;
+        }
+
+        .d2 {
+            animation-delay: 0.16s !important;
+        }
+
+        .d3 {
+            animation-delay: 0.26s !important;
+        }
+
+        .d4 {
+            animation-delay: 0.36s !important;
+        }
+
+        .d5 {
+            animation-delay: 0.46s !important;
+        }
+
+        .d6 {
+            animation-delay: 0.56s !important;
+        }
+
+        .d7 {
+            animation-delay: 0.66s !important;
+        }
+
+        .d8 {
+            animation-delay: 0.76s !important;
+        }
+
+        /* ── MOROCCAN GEOMETRY ── */
+        .geo {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.055;
+        }
+
+        /* ── HERO SPECIFIC ── */
+        .hero-left {
+            background: var(--ink);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 56px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-right {
+            background: var(--clay);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 48px 52px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-stamp {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(253, 249, 245, 0.4);
+            margin-bottom: 32px;
+        }
+
+        .big-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            color: var(--cream);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: rgba(253, 249, 245, 0.6);
+            line-height: 1.7;
+            max-width: 400px;
+            margin-top: 24px;
+        }
+
+        .hero-meta {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(253, 249, 245, 0.35);
+            border-top: 1px solid rgba(253, 249, 245, 0.1);
+            padding-top: 20px;
+            margin-top: 32px;
+        }
+
+        /* Right panel - team */
+        .team-entry {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(253, 249, 245, 0.15);
+        }
+
+        .team-entry:last-child {
+            border-bottom: none;
+        }
+
+        .team-av {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(253, 249, 245, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--cream);
+            flex-shrink: 0;
+            border: 1px solid rgba(253, 249, 245, 0.25);
+        }
+
+        .team-name {
+            font-size: 0.88rem;
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        .team-role {
+            font-size: 0.65rem;
+            color: rgba(253, 249, 245, 0.5);
+            margin-top: 1px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── PROGRESS BARS ── */
+        .pbar-track {
+            height: 5px;
+            background: var(--linen2);
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .pbar-track-dark {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .pbar-fill {
+            height: 100%;
+            border-radius: 0;
+        }
+
+        /* ── SECTION WITH NUMBER INDEX ── */
+        .idx-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--linen2);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            position: absolute;
+            top: -10px;
+            right: 40px;
+            pointer-events: none;
+        }
+
+        /* Icon circle simple */
+        .icon-sq {
+            width: 38px;
+            height: 38px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .icon-sq.clay {
+            background: rgba(184, 92, 52, 0.12);
+            color: var(--clay);
+        }
+
+        .icon-sq.olive {
+            background: rgba(79, 94, 34, 0.12);
+            color: var(--olive);
+        }
+
+        .icon-sq.gold {
+            background: rgba(200, 130, 26, 0.12);
+            color: var(--gold);
+        }
+
+        .icon-sq.ink {
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        .icon-sq.light {
+            background: rgba(253, 249, 245, 0.12);
+            color: var(--cream);
+        }
+
+        /* ── QUOTE BLOCK ── */
+        .quote-block {
+            border-left: 4px solid var(--clay);
+            padding: 10px 18px;
+            background: rgba(184, 92, 52, 0.05);
+        }
+
+        /* Footer line */
+        .foot-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clay), var(--gold), var(--olive));
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ═══════════ SLIDE 1 — HERO ═══════════ -->
+            <section>
+                <div class="si">
+                    <div class="split split-6040" style="height:100%;">
+
+                        <!-- LEFT: dark ink panel -->
+                        <div class="hero-left">
+                            <!-- Geometric motif -->
+                            <svg class="geo" style="width:340px;height:340px;top:-60px;left:-60px;"
+                                viewBox="0 0 340 340">
+                                <polygon points="170,10 330,90 330,250 170,330 10,250 10,90" stroke="#C8821A"
+                                    stroke-width="1" fill="none" />
+                                <polygon points="170,40 300,110 300,240 170,310 40,240 40,110" stroke="#B85C34"
+                                    stroke-width="0.7" fill="none" />
+                                <polygon points="170,80 260,130 260,220 170,270 80,220 80,130" stroke="#4F5E22"
+                                    stroke-width="0.5" fill="none" />
+                                <circle cx="170" cy="170" r="60" stroke="#B85C34" stroke-width="0.5" fill="none" />
+                            </svg>
+
+                            <div class="hero-stamp fu d1">Hackathon Morocco Innovation 2025</div>
+
+                            <div class="fu d2">
+                                <div class="big-title">Coop<br><span style="color:var(--clay);">Market</span></div>
+                            </div>
+
+                            <p class="hero-sub fu d3">
+                                La marketplace B2B IA qui connecte les coopératives marocaines directement aux acheteurs
+                                professionnels du monde entier.
+                            </p>
+
+                            <div class="hero-meta fu d4">
+                                <div class="flex flex-row" style="gap:28px;flex-wrap:wrap;">
+                                    <span>🌿 ESS &amp; Impact</span>
+                                    <span>⚡ IA &amp; Innovation</span>
+                                    <span>📈 Compétitivité</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: clay panel + team -->
+                        <div class="hero-right">
+                            <svg class="geo" style="width:280px;height:280px;bottom:-40px;right:-40px;"
+                                viewBox="0 0 280 280">
+                                <rect x="20" y="20" width="240" height="240" stroke="white" stroke-width="0.8"
+                                    fill="none" />
+                                <rect x="50" y="50" width="180" height="180" stroke="white" stroke-width="0.5"
+                                    fill="none" />
+                                <rect x="90" y="90" width="100" height="100" stroke="white" stroke-width="0.4"
+                                    fill="none" />
+                                <line x1="20" y1="20" x2="260" y2="260" stroke="white" stroke-width="0.3" />
+                                <line x1="260" y1="20" x2="20" y2="260" stroke="white" stroke-width="0.3" />
+                            </svg>
+
+                            <div class="sl d3" style="margin-bottom:auto;">
+                                <div class="tag tag-outline-light mb-md">Équipe</div>
+                                <div class="team-entry">
+                                    <div class="team-av">TIM</div>
+                                    <div>
+                                        <div class="team-name">Tounsadi Imad Marwan</div>
+                                        <div class="team-role">Full-stack &amp; IA</div>
+                                    </div>
+                                </div>
+                                <div class="team-entry">
+                                    <div class="team-av">TSS</div>
+                                    <div>
+                                        <div class="team-name">Tounsadi Saad Salah</div>
+                                        <div class="team-role">Backend &amp; Infra</div>
+                                    </div>
+                                </div>
+                                <div class="team-entry">
+                                    <div class="team-av">SR</div>
+                                    <div>
+                                        <div class="team-name">Saad Rmaida</div>
+                                        <div class="team-role">Frontend &amp; Design</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rule-light" style="margin:22px 0;"></div>
+                            <div class="sl d5"
+                                style="font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(253,249,245,0.4);letter-spacing:0.12em;text-transform:uppercase;">
+                                <div>Angular 17 · Spring Boot 3 · PostgreSQL</div>
+                                <div style="margin-top:4px;">GPT-4o-mini · JWT · Flyway</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot-line"></div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SLIDE 2 — PROBLÈME ═══════════ -->
+            <section>
+                <div class="si" style="background:var(--cream);">
+                    <div class="stripe"></div>
+
+                    <div style="display:grid;grid-template-columns:52% 48%;height:100%;">
+                        <!-- LEFT -->
+                        <div class="col pad" style="padding-left:72px;justify-content:center;">
+                            <div class="eyebrow fu d1">Le Constat</div>
+                            <h2 class="fu d2" style="line-height:1.1;">20&nbsp;000 coopératives.<br><em
+                                    class="t-clay">60% de marge</em><br>capturée.</h2>
+                            <p class="fu d3" style="max-width:400px;margin-top:18px;font-size:0.95rem;">
+                                Les coopératives marocaines produisent des biens d'exception mais restent captives
+                                d'intermédiaires qui captent l'essentiel de la valeur créée.
+                            </p>
+
+                            <div style="margin-top:32px;display:flex;flex-direction:column;gap:6px;" class="fu d4">
+                                <div>
+                                    <div class="flex flex-row jc-between items-c mb-sm">
+                                        <span style="font-size:0.72rem;color:var(--ink2);">Part des
+                                            intermédiaires</span>
+                                        <span class="mono t-clay" style="font-size:0.72rem;">60%</span>
+                                    </div>
+                                    <div class="pbar-track">
+                                        <div class="pbar-fill bar-grows" style="width:60%;background:var(--clay);">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px;">
+                                    <div class="flex flex-row jc-between items-c mb-sm">
+                                        <span style="font-size:0.72rem;color:var(--ink2);">Coopératives sans outils
+                                            digitaux</span>
+                                        <span class="mono t-gold" style="font-size:0.72rem;">80%</span>
+                                    </div>
+                                    <div class="pbar-track">
+                                        <div class="pbar-fill bar-grows" style="width:80%;background:var(--gold);">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px;">
+                                    <div class="flex flex-row jc-between items-c mb-sm">
+                                        <span style="font-size:0.72rem;color:var(--ink2);">Croissance annuelle du
+                                            secteur</span>
+                                        <span class="mono t-olive" style="font-size:0.72rem;">+15%</span>
+                                    </div>
+                                    <div class="pbar-track">
+                                        <div class="pbar-fill bar-grows" style="width:55%;background:var(--olive);">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quote-block mt-lg fu d5">
+                                <p style="font-size:0.8rem;font-style:italic;color:var(--ink2);">580 000 personnes
+                                    travaillent dans le secteur coopératif marocain (ODCoop 2024) — sans accès au
+                                    commerce B2B numérique.</p>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: 3 stat blocks -->
+                        <div class="col" style="background:var(--ink);padding:48px 44px;justify-content:center;gap:0;">
+                            <svg class="geo" style="width:300px;height:300px;top:-50px;right:-50px;"
+                                viewBox="0 0 300 300">
+                                <circle cx="150" cy="150" r="140" stroke="#B85C34" stroke-width="0.8" fill="none" />
+                                <circle cx="150" cy="150" r="100" stroke="#C8821A" stroke-width="0.5" fill="none" />
+                                <circle cx="150" cy="150" r="60" stroke="#4F5E22" stroke-width="0.5" fill="none" />
+                                <line x1="10" y1="150" x2="290" y2="150" stroke="#B85C34" stroke-width="0.4" />
+                                <line x1="150" y1="10" x2="150" y2="290" stroke="#B85C34" stroke-width="0.4" />
+                            </svg>
+
+                            <div class="sl d2"
+                                style="border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:28px;margin-bottom:28px;">
+                                <div class="tag tag-clay mb-md" style="font-size:0.58rem;">Critique</div>
+                                <div class="big-num" style="color:var(--clay);">60%</div>
+                                <div style="font-size:0.88rem;color:var(--cream);font-weight:600;margin-top:8px;">Marge
+                                    capturée par les intermédiaires</div>
+                                <p style="font-size:0.72rem;color:var(--sand);margin-top:5px;line-height:1.5;">Seuls 40%
+                                    du prix de vente retournent à la coopérative. Source : OCP Policy Center, 2023.</p>
+                            </div>
+                            <div class="sl d4"
+                                style="border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:28px;margin-bottom:28px;">
+                                <div class="tag tag-gold mb-md" style="font-size:0.58rem;">Exclusion</div>
+                                <div class="big-num" style="color:var(--gold);">80%</div>
+                                <div style="font-size:0.88rem;color:var(--cream);font-weight:600;margin-top:8px;">Sans
+                                    présence numérique</div>
+                                <p style="font-size:0.72rem;color:var(--sand);margin-top:5px;line-height:1.5;">4
+                                    coopératives sur 5 invisibles pour les acheteurs internationaux. Source : INDH 2024.
+                                </p>
+                            </div>
+                            <div class="sl d6">
+                                <div class="tag tag-outline-light mb-md" style="font-size:0.58rem;">Lenteur</div>
+                                <div class="big-num" style="color:rgba(253,249,245,0.9);">+30j</div>
+                                <div style="font-size:0.88rem;color:var(--cream);font-weight:600;margin-top:8px;">Délai
+                                    moyen de mise en relation</div>
+                                <p style="font-size:0.72rem;color:var(--sand);margin-top:5px;line-height:1.5;">Via les
+                                    canaux traditionnels, un mois s'écoule avant qu'un acheteur trouve un fournisseur
+                                    coopératif fiable.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot-line"></div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SLIDE 3 — SOLUTION ═══════════ -->
+            <section>
+                <div class="si" style="background:var(--linen);">
+                    <div class="stripe stripe-olive"></div>
+                    <div
+                        style="height:100%;display:grid;grid-template-rows:auto 1fr;padding:44px 60px 44px 80px;gap:20px;">
+                        <!-- Header row -->
+                        <div class="flex flex-row jc-between items-c fu d1">
+                            <div>
+                                <div class="eyebrow eyebrow-olive">Notre Réponse</div>
+                                <h2>CoopMarket — Marketplace B2B IA</h2>
+                            </div>
+                            <div class="tag tag-clay">Démo disponible</div>
+                        </div>
+
+                        <!-- Content -->
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start;">
+                            <!-- Left: gains -->
+                            <div class="col gap-md">
+                                <p class="fu d2" style="font-size:0.9rem;max-width:440px;">Plateforme full-stack
+                                    éliminant les intermédiaires via 4 modules IA natifs — accessible dès maintenant à
+                                    chaque coopérative marocaine.</p>
+
+                                <div class="fu d3" style="margin-top:8px;display:flex;flex-direction:column;gap:0;">
+                                    <div class="num-row">
+                                        <span class="num-idx">01</span>
+                                        <div class="icon-sq olive"><i class="fa-solid fa-handshake"></i></div>
+                                        <div style="flex:1;padding:0 8px;">
+                                            <div style="font-size:0.8rem;color:var(--ink);font-weight:600;">Mise en
+                                                relation directe</div>
+                                            <div style="font-size:0.7rem;color:var(--ink2);">De 30 jours → 3 heures
+                                            </div>
+                                        </div>
+                                        <div
+                                            style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--olive);">
+                                            3h</div>
+                                    </div>
+                                    <div class="num-row">
+                                        <span class="num-idx">02</span>
+                                        <div class="icon-sq clay"><i class="fa-solid fa-coins"></i></div>
+                                        <div style="flex:1;padding:0 8px;">
+                                            <div style="font-size:0.8rem;color:var(--ink);font-weight:600;">Revenu
+                                                coopératives</div>
+                                            <div style="font-size:0.7rem;color:var(--ink2);">Zéro intermédiaire</div>
+                                        </div>
+                                        <div
+                                            style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--clay);">
+                                            +40%</div>
+                                    </div>
+                                    <div class="num-row">
+                                        <span class="num-idx">03</span>
+                                        <div class="icon-sq gold"><i class="fa-solid fa-bolt"></i></div>
+                                        <div style="flex:1;padding:0 8px;">
+                                            <div style="font-size:0.8rem;color:var(--ink);font-weight:600;">Rapidité
+                                                closing B2B</div>
+                                            <div style="font-size:0.7rem;color:var(--ink2);">Processus RFQ intégré</div>
+                                        </div>
+                                        <div
+                                            style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);">
+                                            3×</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: 4 AI feature cards -->
+                            <div class="grid2 fu d4" style="align-content:start;">
+                                <div class="fcard">
+                                    <div
+                                        style="margin-bottom:10px;font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--clay);">
+                                        Module IA 01</div>
+                                    <div style="font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:5px;">
+                                        Fiches Produit IA</div>
+                                    <p style="font-size:0.7rem;line-height:1.5;">Génération FR · EN automatique via
+                                        GPT-4o-mini en quelques secondes.</p>
+                                </div>
+                                <div class="fcard">
+                                    <div
+                                        style="margin-bottom:10px;font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">
+                                        Module IA 02</div>
+                                    <div style="font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:5px;">
+                                        Prévision Demande</div>
+                                    <p style="font-size:0.7rem;line-height:1.5;">Forecast 3 mois : historique réel +
+                                        projection IA sur Chart.js.</p>
+                                </div>
+                                <div class="fcard">
+                                    <div
+                                        style="margin-bottom:10px;font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--olive);">
+                                        Module IA 03</div>
+                                    <div style="font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:5px;">
+                                        Optimisation Prix</div>
+                                    <p style="font-size:0.7rem;line-height:1.5;">Suggestion min/max selon volume, marché
+                                        et saison.</p>
+                                </div>
+                                <div class="fcard">
+                                    <div
+                                        style="margin-bottom:10px;font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink2);">
+                                        Module IA 04</div>
+                                    <div style="font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:5px;">
+                                        CoopScore Crédit</div>
+                                    <p style="font-size:0.7rem;line-height:1.5;">Score 0–100 → éligibilité
+                                        microfinancement Al Amana.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot-line"></div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SLIDE 4 — OFFRE DUALE ═══════════ -->
+            <section>
+                <div class="si" style="background:var(--linen);">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;height:100%;">
+
+                        <!-- LEFT — Acheteurs on cream -->
+                        <div class="col"
+                            style="background:var(--cream);padding:48px 50px;border-right:2px solid var(--gold);position:relative;overflow:hidden;">
+                            <svg class="geo" style="width:200px;height:200px;bottom:-30px;left:-30px;"
+                                viewBox="0 0 200 200">
+                                <polygon points="100,5 195,50 195,150 100,195 5,150 5,50" stroke="#C8821A"
+                                    stroke-width="1" fill="none" />
+                                <polygon points="100,30 170,65 170,135 100,170 30,135 30,65" stroke="#C8821A"
+                                    stroke-width="0.5" fill="none" />
+                            </svg>
+
+                            <div class="eyebrow eyebrow-olive fu d1" style="--c:var(--gold);">Acheteurs B2B</div>
+                            <h2 class="fu d2" style="font-size:2.2rem;line-height:1.1;">Sourcez direct.<br><em
+                                    class="t-gold">Sans intermédiaires.</em></h2>
+                            <div class="rule-thick-clay fu d3" style="width:48px;background:var(--gold);margin:18px 0;">
+                            </div>
+
+                            <div class="fu d3" style="display:flex;flex-direction:column;gap:0;">
+                                <div class="num-row">
+                                    <div class="icon-sq gold"><i class="fa-solid fa-magnifying-glass"></i></div>
+                                    <div style="padding:0 10px;">
+                                        <div style="font-size:0.82rem;font-weight:700;color:var(--ink);">Marketplace
+                                            vérifiée</div>
+                                        <p style="font-size:0.7rem;margin:0;line-height:1.5;">127+ produits certifiés
+                                            filtrés par région, catégorie, certification Bio / Fair Trade.</p>
+                                    </div>
+                                </div>
+                                <div class="num-row">
+                                    <div class="icon-sq clay"><i class="fa-solid fa-file-invoice"></i></div>
+                                    <div style="padding:0 10px;">
+                                        <div style="font-size:0.82rem;font-weight:700;color:var(--ink);">RFQ + Prix IA
+                                        </div>
+                                        <p style="font-size:0.7rem;margin:0;line-height:1.5;">Devis en 30 secondes.
+                                            Suggestion de prix IA en temps réel selon volume.</p>
+                                    </div>
+                                </div>
+                                <div class="num-row">
+                                    <div class="icon-sq olive"><i class="fa-solid fa-truck-fast"></i></div>
+                                    <div style="padding:0 10px;">
+                                        <div style="font-size:0.82rem;font-weight:700;color:var(--ink);">Suivi temps
+                                            réel</div>
+                                        <p style="font-size:0.7rem;margin:0;line-height:1.5;">Statuts CONFIRMED ·
+                                            SHIPPED · DELIVERED + historique complet.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:auto;padding:14px 16px;background:rgba(200,130,26,0.08);border:1.5px solid rgba(200,130,26,0.25);border-radius:3px;"
+                                class="fu d5">
+                                <p style="font-size:0.75rem;margin:0;color:var(--ink2);">📄 Fiches bilingues FR/EN
+                                    générées par IA — prêtes pour vos démarches d'import.</p>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT — Coopératives on ink -->
+                        <div class="col"
+                            style="background:var(--ink);padding:48px 50px;position:relative;overflow:hidden;">
+                            <svg class="geo" style="width:200px;height:200px;top:-20px;right:-20px;"
+                                viewBox="0 0 200 200">
+                                <rect x="10" y="10" width="180" height="180" stroke="#4F5E22" stroke-width="0.8"
+                                    fill="none" />
+                                <rect x="35" y="35" width="130" height="130" stroke="#4F5E22" stroke-width="0.5"
+                                    fill="none" />
+                                <circle cx="100" cy="100" r="55" stroke="#B85C34" stroke-width="0.5" fill="none" />
+                            </svg>
+
+                            <div class="eyebrow eyebrow-light fu d2">Coopératives</div>
+                            <h2 class="fu d3" style="font-size:2.2rem;line-height:1.1;color:var(--cream);">Vendez au
+                                monde.<br><em style="color:var(--clay-lt);">Gardez 100%.</em></h2>
+                            <div style="width:48px;height:3px;background:var(--olive);margin:18px 0;" class="fu d3">
+                            </div>
+
+                            <div class="fu d4" style="display:flex;flex-direction:column;gap:0;">
+                                <div
+                                    style="display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+                                    <div class="icon-sq light"><i class="fa-solid fa-store"></i></div>
+                                    <div style="padding:0 8px;">
+                                        <div style="font-size:0.82rem;font-weight:700;color:var(--cream);">Vitrine
+                                            gratuite</div>
+                                        <p style="font-size:0.7rem;margin:0;color:var(--sand);line-height:1.5;">Profil
+                                            vérifié, catalogue produits, fiches IA multilingues en quelques secondes.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+                                    <div class="icon-sq light"><i class="fa-solid fa-chart-bar"></i></div>
+                                    <div style="padding:0 8px;">
+                                        <div style="font-size:0.82rem;font-weight:700;color:var(--cream);">IA Prédictive
+                                            &amp; CoopScore</div>
+                                        <p style="font-size:0.7rem;margin:0;color:var(--sand);line-height:1.5;">Forecast
+                                            3 mois. CoopScore ≥ 60 → éligibilité financement Al Amana.</p>
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 0;">
+                                    <div class="icon-sq light"><i class="fa-solid fa-inbox"></i></div>
+                                    <div style="padding:0 8px;">
+                                        <div style="font-size:0.82rem;font-weight:700;color:var(--cream);">RFQ
+                                            centralisé</div>
+                                        <p style="font-size:0.7rem;margin:0;color:var(--sand);line-height:1.5;">Inbox
+                                            des devis. Accepter / Refuser en 1 clic. Commande créée automatiquement.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:auto;padding:14px 16px;background:rgba(79,94,34,0.15);border:1.5px solid rgba(79,94,34,0.35);border-radius:3px;"
+                                class="fu d6">
+                                <p style="font-size:0.75rem;margin:0;color:var(--sand);">0% de commission sur les ventes
+                                    — modèle basé sur abonnement acheteurs uniquement.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foot-line"></div>
+                </div>
+            </section>
+<!-- ═══════════ SLIDE 5 — MARCHÉ ═══════════ -->
+<section>
+<div class="si" style="background:var(--ink);">
+  <div style="display:grid;grid-template-columns:50% 50%;height:100%;">
+    <!-- LEFT: title + TAM/SAM/SOM -->
+    <div class="col pad" style="padding-left:68px;justify-content:center;position:relative;overflow:hidden;">
+      <svg class="geo" style="width:320px;height:320px;bottom:-60px;left:-60px;" viewBox="0 0 320 320">
+        <polygon points="160,10 310,85 310,235 160,310 10,235 10,85" stroke="#B85C34" stroke-width="0.8" fill="none"/>
+        <polygon points="160,45 275,105 275,215 160,275 45,215 45,105" stroke="#C8821A" stroke-width="0.5" fill="none"/>
+        <polygon points="160,90 240,130 240,190 160,230 80,190 80,130" stroke="#4F5E22" stroke-width="0.4" fill="none"/>
+      </svg>
+
+      <div class="eyebrow eyebrow-light fu d1">Opportunité Marché</div>
+      <h2 class="fu d2" style="color:var(--cream);font-size:2.6rem;line-height:1.1;">Un secteur en<br><em style="color:var(--clay-lt);">pleine révolution</em><br>digitale.</h2>
+
+      <div class="fu d3" style="margin-top:32px;display:flex;flex-direction:column;gap:14px;">
+        <div class="stat-block" style="border-color:var(--clay);">
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--clay);margin-bottom:4px;">TAM</div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--cream);">2.8Md MAD</div>
+          <p style="font-size:0.7rem;color:var(--sand);margin-top:2px;">Secteur coopératif export + B2B Maroc</p>
+        </div>
+        <div class="stat-block" style="border-color:var(--gold);">
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">SAM</div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--cream);">560M MAD</div>
+          <p style="font-size:0.7rem;color:var(--sand);margin-top:2px;">Coopératives digitalisables sous 3 ans</p>
+        </div>
+        <div class="stat-block" style="border-color:var(--olive);">
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--olive-lt);margin-bottom:4px;">SOM (an 2)</div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--cream);">28M MAD</div>
+          <p style="font-size:0.7rem;color:var(--sand);margin-top:2px;">500 coops × abonnements acheteurs</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: chart + segments -->
+    <div class="col" style="background:var(--ink2);padding:44px;justify-content:center;border-left:1px solid rgba(255,255,255,0.07);">
+      <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sand);margin-bottom:16px;">Répartition des segments</div>
+      <div class="chart-box" style="height:200px;">
+        <canvas id="marketChart"></canvas>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+        <div class="flex flex-row jc-between items-c">
+          <div class="flex items-c" style="gap:8px;"><span style="width:8px;height:8px;border-radius:1px;background:#B85C34;display:inline-block;flex-shrink:0;"></span><span style="font-size:0.78rem;color:rgba(253,249,245,0.75);">Hôtels &amp; Restauration</span></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--clay-lt);">32%</span>
+        </div>
+        <div class="flex flex-row jc-between items-c">
+          <div class="flex items-c" style="gap:8px;"><span style="width:8px;height:8px;border-radius:1px;background:#728A32;display:inline-block;flex-shrink:0;"></span><span style="font-size:0.78rem;color:rgba(253,249,245,0.75);">Exportateurs UE</span></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--olive-lt);">28%</span>
+        </div>
+        <div class="flex flex-row jc-between items-c">
+          <div class="flex items-c" style="gap:8px;"><span style="width:8px;height:8px;border-radius:1px;background:#C8821A;display:inline-block;flex-shrink:0;"></span><span style="font-size:0.78rem;color:rgba(253,249,245,0.75);">Cosmétiques &amp; Pharma</span></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--gold);">22%</span>
+        </div>
+        <div class="flex flex-row jc-between items-c">
+          <div class="flex items-c" style="gap:8px;"><span style="width:8px;height:8px;border-radius:1px;background:#9e8a78;display:inline-block;flex-shrink:0;"></span><span style="font-size:0.78rem;color:rgba(253,249,245,0.75);">Grande Distribution</span></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--sand);">18%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-line"></div>
+</div>
+</section>
+
+<!-- ═══════════ SLIDE 6 — BMC ═══════════ -->
+<section>
+<div class="si" style="background:var(--cream);padding:34px 48px;">
+  <div class="stripe stripe-gold"></div>
+  <div style="padding-left:24px;">
+    <div class="flex flex-row jc-between items-c" style="margin-bottom:18px;">
+      <div>
+        <div class="eyebrow fu d1" style="color:var(--gold);">Modèle Économique</div>
+        <h2 class="fu d2" style="font-size:2rem;">Business Model Canvas</h2>
+      </div>
+    </div>
+
+    <div class="bmc-row-grid">
+      <div class="bmc-cell fu d2">
+        <div class="bmc-label"><i class="fa-solid fa-handshake" style="margin-right:5px;"></i>Partenaires</div>
+        <ul class="bmc-list-flat"><li>OpenAI (GPT-4o-mini)</li><li>Al Amana Microfinance</li><li>ODCoop / INDH</li><li>Organismes certif. Bio</li></ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;" class="fu d3">
+        <div class="bmc-cell" style="flex:1;">
+          <div class="bmc-label"><i class="fa-solid fa-gears" style="margin-right:5px;"></i>Activités</div>
+          <ul class="bmc-list-flat"><li>Développement SaaS</li><li>Vérification coops</li><li>Optimisation IA &amp; UX</li></ul>
+        </div>
+        <div class="bmc-cell" style="flex:1;">
+          <div class="bmc-label"><i class="fa-solid fa-cube" style="margin-right:5px;"></i>Ressources</div>
+          <ul class="bmc-list-flat"><li>Équipe full-stack</li><li>API GPT-4o-mini</li><li>Base coops vérifiées</li></ul>
+        </div>
+      </div>
+      <div class="bmc-cell vp-cell fu d3">
+        <div class="bmc-label"><i class="fa-solid fa-gem" style="margin-right:5px;"></i>Proposition de Valeur</div>
+        <ul class="bmc-list-flat"><li><strong style="color:var(--cream);">Direct</strong> — Zéro intermédiaire</li><li><strong style="color:var(--cream);">Traçable</strong> — Origine certifiée</li><li><strong style="color:var(--cream);">IA</strong> — 4 modules natifs</li><li><strong style="color:var(--cream);">Finance</strong> — CoopScore crédit</li><li><strong style="color:var(--cream);">Rapide</strong> — RFQ en 30 sec</li></ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;" class="fu d4">
+        <div class="bmc-cell" style="flex:1;">
+          <div class="bmc-label"><i class="fa-solid fa-heart" style="margin-right:5px;"></i>Relations</div>
+          <ul class="bmc-list-flat"><li>Self-service acheteurs</li><li>Onboarding coops</li><li>Support prioritaire Pro</li></ul>
+        </div>
+        <div class="bmc-cell" style="flex:1;">
+          <div class="bmc-label"><i class="fa-solid fa-truck" style="margin-right:5px;"></i>Canaux</div>
+          <ul class="bmc-list-flat"><li>Prospection B2B directe</li><li>Partenariats ODCoop</li><li>SEO + Marketing digital</li></ul>
+        </div>
+      </div>
+      <div class="bmc-cell fu d4">
+        <div class="bmc-label"><i class="fa-solid fa-bullseye" style="margin-right:5px;"></i>Segments</div>
+        <ul class="bmc-list-flat"><li>20 000+ coops Maroc</li><li>Hôtels &amp; restauration</li><li>Exportateurs UE</li><li>Industrie cosmétique</li></ul>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+      <div class="bmc-cell cost-cell fu d5">
+        <div class="bmc-label"><i class="fa-solid fa-money-bill-transfer" style="margin-right:5px;"></i>Coûts — OPEX ~2 500 MAD/mois</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <span style="font-size:0.7rem;color:var(--ink2);">Hébergement VPS : ~700 MAD</span>
+          <span style="font-size:0.7rem;color:var(--ink2);">PostgreSQL cloud : ~400 MAD</span>
+          <span style="font-size:0.7rem;color:var(--ink2);">API OpenAI : ~1 000 MAD</span>
+          <span style="font-size:0.65rem;color:var(--sand);font-style:italic;">Hors coûts R&amp;D initiaux</span>
+        </div>
+      </div>
+      <div class="bmc-cell rev-cell fu d6">
+        <div class="bmc-label"><i class="fa-solid fa-sack-dollar" style="margin-right:5px;"></i>Revenus — Abonnements Acheteurs (MRR)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <span style="font-size:0.7rem;color:var(--ink2);"><strong>Starter</strong> 199 MAD/m — 10 RFQ/mois</span>
+          <span style="font-size:0.7rem;color:var(--ink2);"><strong>Enterprise</strong> Sur devis — illimité</span>
+          <span style="font-size:0.7rem;color:var(--ink2);"><strong>Pro</strong> 599 MAD/m — IA complète</span>
+          <span style="font-size:0.7rem;color:var(--olive);">0% commission coop.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-line"></div>
+</div>
+</section>
+
+<!-- ═══════════ SLIDE 7 — ROADMAP ═══════════ -->
+<section>
+<div class="si" style="background:var(--linen);">
+  <div class="stripe"></div>
+  <div style="padding:44px 60px 44px 80px;height:100%;display:flex;flex-direction:column;">
+    <div class="flex flex-row jc-between items-c" style="margin-bottom:32px;">
+      <div>
+        <div class="eyebrow fu d1">Vision Produit</div>
+        <h2 class="fu d2">Roadmap &amp; Projections</h2>
+      </div>
+    </div>
+
+    <!-- Horizontal timeline -->
+    <div class="htl fu d3">
+      <div class="htl-item">
+        <div class="htl-dot d1">01</div>
+        <div class="tag tag-clay mb-md">En cours</div>
+        <h3 style="font-size:1rem;margin-bottom:8px;">Phase 1 — MVP</h3>
+        <p style="font-size:0.75rem;line-height:1.6;">Marketplace complète : Angular 17 + Spring Boot + PostgreSQL. Auth JWT, rôles COOP/BUYER, RFQ flow. Fiches IA GPT-4o-mini.</p>
+      </div>
+      <div class="htl-item">
+        <div class="htl-dot d2">02</div>
+        <div class="tag tag-gold mb-md">Q3 2025</div>
+        <h3 style="font-size:1rem;margin-bottom:8px;">Phase 2 — Croissance</h3>
+        <p style="font-size:0.75rem;line-height:1.6;">Dashboard analytique avancé. CoopScore v2. App mobile acheteurs. Intégration paiement CMI / PayTech Maroc.</p>
+      </div>
+      <div class="htl-item">
+        <div class="htl-dot d3">03</div>
+        <div class="tag tag-olive mb-md">Q1 2026</div>
+        <h3 style="font-size:1rem;margin-bottom:8px;">Phase 3 — Expansion</h3>
+        <p style="font-size:0.75rem;line-height:1.6;">Tunisie · Sénégal · Côte d'Ivoire. Multi-devises. ISO 27001. Programme "CoopMarket Certified" UE.</p>
+      </div>
+    </div>
+
+    <!-- MRR chart below timeline -->
+    <div style="flex:1;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px;">Projection MRR (MAD) — 12 mois</div>
+        <div class="chart-box" style="height:180px;"><canvas id="mrrChart"></canvas></div>
+        <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:5px;font-size:0.62rem;color:var(--ink2);"><span style="width:8px;height:8px;background:#B85C34;border-radius:1px;"></span>Starter</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:0.62rem;color:var(--ink2);"><span style="width:8px;height:8px;background:#4F5E22;border-radius:1px;"></span>Pro</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:0.62rem;color:var(--ink2);"><span style="width:8px;height:8px;background:#C8821A;border-radius:1px;"></span>Enterprise</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+        <div style="padding:18px 20px;background:var(--ink);border-radius:3px;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sand);margin-bottom:6px;">Objectif mois 6</div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--clay-lt);">50</div>
+          <div style="font-size:0.72rem;color:var(--sand);">acheteurs actifs</div>
+        </div>
+        <div style="padding:18px 20px;background:var(--linen2);border:1.5px solid var(--sand);border-radius:3px;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px;">Seuil de rentabilité</div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--olive);">Mois 10</div>
+          <div style="font-size:0.72rem;color:var(--ink2);">~35 abonnements Pro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-line"></div>
+</div>
+</section>
+
+<!-- ═══════════ SLIDE 8 — CONCURRENCE ═══════════ -->
+<section>
+<div class="si" style="background:var(--ink);">
+  <div class="stripe" style="background:var(--clay);"></div>
+  <div style="padding:44px 60px 44px 80px;height:100%;display:flex;flex-direction:column;">
+    <div class="flex flex-row jc-between items-c" style="margin-bottom:22px;">
+      <div>
+        <div class="eyebrow eyebrow-light fu d1">Positionnement</div>
+        <h2 class="fu d2" style="color:var(--cream);">Pourquoi nous gagnons.</h2>
+      </div>
+    </div>
+
+    <div style="border:1px solid rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;margin-bottom:20px;" class="fu d3">
+      <table class="tbl" style="width:100%;">
+        <thead>
+          <tr>
+            <th>Critères</th>
+            <th>Alibaba / B2B local</th>
+            <th>SAP / Odoo</th>
+            <th class="hl">🌿 CoopMarket</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong style="color:rgba(253,249,245,0.9);">Focus coopératives</strong></td><td style="color:#e56348;">✕ Inexistant</td><td style="color:#e56348;">✕ Inexistant</td><td class="hl">✓ 100% dédié</td></tr>
+          <tr><td><strong style="color:rgba(253,249,245,0.9);">IA intégrée</strong></td><td>Basique / absente</td><td>Add-ons payants</td><td class="hl">✓ 4 modules natifs</td></tr>
+          <tr><td><strong style="color:rgba(253,249,245,0.9);">CoopScore crédit</strong></td><td style="color:#e56348;">✕ Non</td><td style="color:#e56348;">✕ Non</td><td class="hl">✓ Unique au monde</td></tr>
+          <tr><td><strong style="color:rgba(253,249,245,0.9);">Coût entrée coops</strong></td><td>Commission / listing</td><td>Très élevé</td><td class="hl">✓ Gratuit</td></tr>
+          <tr><td><strong style="color:rgba(253,249,245,0.9);">Langue / Local</strong></td><td>EN principalement</td><td>FR partiel</td><td class="hl">✓ FR + AR Maroc</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;" class="fu d4">
+      <div style="padding:18px 20px;background:rgba(184,92,52,0.12);border:1.5px solid rgba(184,92,52,0.25);border-radius:3px;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--clay-lt);margin-bottom:10px;">Niche inexploitée</div>
+        <p style="font-size:0.78rem;color:var(--sand);line-height:1.6;">Aucune plateforme ne cible spécifiquement les 20 000 coopératives marocaines avec des outils digitaux adaptés.</p>
+      </div>
+      <div style="padding:18px 20px;background:rgba(79,94,34,0.12);border:1.5px solid rgba(79,94,34,0.25);border-radius:3px;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--olive-lt);margin-bottom:10px;">CoopScore — Unique</div>
+        <p style="font-size:0.78rem;color:var(--sand);line-height:1.6;">L'historique transactionnel devient outil de scoring financier. Première fois que des coopératives rurales accèdent à un crédit structuré.</p>
+      </div>
+      <div style="padding:18px 20px;background:rgba(200,130,26,0.1);border:1.5px solid rgba(200,130,26,0.2);border-radius:3px;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">First-mover · Maroc</div>
+        <p style="font-size:0.78rem;color:var(--sand);line-height:1.6;">Fenêtre de 18 mois avant l'arrivée potentielle de concurrents. Avantage réseau décisif à construire maintenant.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot-line"></div>
+</div>
+</section>
+
+<!-- ═══════════ SLIDE 9 — REMERCIEMENTS ═══════════ -->
+<section>
+<div class="si" style="background:var(--clay);display:flex;flex-direction:column;">
+  <!-- Top: large decorative text -->
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+    <svg class="geo" style="width:100%;height:100%;position:absolute;inset:0;" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+      <polygon points="500,30 970,265 970,535 500,570 30,535 30,265" stroke="white" stroke-width="0.8" fill="none"/>
+      <polygon points="500,80 920,290 920,510 500,540 80,510 80,290" stroke="white" stroke-width="0.4" fill="none"/>
+      <circle cx="500" cy="300" r="200" stroke="white" stroke-width="0.4" fill="none"/>
+      <circle cx="500" cy="300" r="130" stroke="white" stroke-width="0.3" fill="none"/>
+      <line x1="0" y1="300" x2="1000" y2="300" stroke="white" stroke-width="0.3"/>
+      <line x1="500" y1="0" x2="500" y2="600" stroke="white" stroke-width="0.3"/>
+    </svg>
+
+    <div style="text-align:center;position:relative;z-index:1;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(253,249,245,0.5);margin-bottom:20px;" class="fu d1">Hackathon Morocco Innovation 2025</div>
+      <div style="font-family:'Playfair Display',serif;font-size:8rem;font-weight:900;color:var(--cream);line-height:0.9;letter-spacing:-0.04em;" class="fu d2">
+        Merci.
+      </div>
+      <p style="font-size:1.1rem;color:rgba(253,249,245,0.65);max-width:500px;margin:28px auto 0;line-height:1.8;" class="fu d3">
+        Merci pour votre attention et votre confiance.<br>Disponibles pour toutes vos questions.
+      </p>
+    </div>
+  </div>
+
+  <!-- Bottom: team strip -->
+  <div style="background:var(--ink);padding:22px 64px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sand);">L'équipe CoopMarket</div>
+    <div style="display:flex;gap:32px;">
+      <div class="flex items-c" style="gap:10px;">
+        <div class="team-av">TIM</div>
+        <div>
+          <div style="font-size:0.8rem;color:var(--cream);font-weight:600;">Tounsadi Imad Marwan</div>
+          <div style="font-size:0.62rem;color:var(--sand);font-family:'DM Mono',monospace;">Full-stack &amp; IA</div>
+        </div>
+      </div>
+      <div class="flex items-c" style="gap:10px;">
+        <div class="team-av">TSS</div>
+        <div>
+          <div style="font-size:0.8rem;color:var(--cream);font-weight:600;">Tounsadi Saad Salah</div>
+          <div style="font-size:0.62rem;color:var(--sand);font-family:'DM Mono',monospace;">Backend &amp; Infra</div>
+        </div>
+      </div>
+      <div class="flex items-c" style="gap:10px;">
+        <div class="team-av">SR</div>
+        <div>
+          <div style="font-size:0.8rem;color:var(--cream);font-weight:600;">Saad Rmaida</div>
+          <div style="font-size:0.62rem;color:var(--sand);font-family:'DM Mono',monospace;">Frontend &amp; Design</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:rgba(253,249,245,0.25);">CoopMarket</div>
+  </div>
+</div>
+</section>
+
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  hash:true,slideNumber:true,transition:'slide',transitionSpeed:'default',
+  width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,center:false,disableLayout:false
+});
+
+function triggerSlide(slide){
+  if(!slide)return;
+  slide.classList.remove('ar');void slide.offsetWidth;slide.classList.add('ar');
+  slide.querySelectorAll('.pbar-fill,.bar-grows').forEach(el=>{
+    const tw=el.style.width;el.style.width='0';
+    setTimeout(()=>{el.style.transition='width 1s cubic-bezier(0.22,1,0.36,1)';el.style.width=tw;},80);
+  });
+}
+Reveal.on('slidechanged',e=>triggerSlide(e.currentSlide));
+Reveal.on('ready',e=>triggerSlide(e.currentSlide));
+
+/* Market chart */
+new Chart(document.getElementById('marketChart').getContext('2d'),{
+  type:'doughnut',
+  data:{
+    labels:['Hôtels/Resto','Exportateurs UE','Cosmétiques','Distribution'],
+    datasets:[{data:[32,28,22,18],
+      backgroundColor:['#B85C34','#728A32','#C8821A','#6b5a4a'],
+      borderColor:'#2C1A0E',borderWidth:4,hoverOffset:8}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+    animation:{animateRotate:true,duration:1200,easing:'easeOutQuart'},
+    plugins:{legend:{display:false}}}
+});
+
+/* MRR chart */
+const mo=['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+new Chart(document.getElementById('mrrChart').getContext('2d'),{
+  type:'bar',
+  data:{labels:mo,datasets:[
+    {label:'Starter',data:[199,398,597,796,995,1194,1393,1592,1791,1990,2189,2388],backgroundColor:'rgba(184,92,52,0.8)',borderRadius:2},
+    {label:'Pro',data:[0,0,599,1198,1797,2396,2995,3594,4193,4792,5391,5990],backgroundColor:'rgba(79,94,34,0.8)',borderRadius:2},
+    {label:'Enterprise',data:[0,0,0,0,0,2000,2000,4000,4000,6000,6000,8000],backgroundColor:'rgba(200,130,26,0.8)',borderRadius:2}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    animation:{duration:1200,easing:'easeOutQuart',delay:ctx=>ctx.dataIndex*50},
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{stacked:true,ticks:{color:'#9e8a78',font:{size:8,family:"'DM Mono',monospace"}},grid:{color:'rgba(255,255,255,0.0)'},border:{display:false}},
+      y:{stacked:true,ticks:{color:'#9e8a78',font:{size:8,family:"'DM Mono',monospace"},callback:v=>v>=1000?Math.round(v/1000)+'k':v},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}
+    }}
+});
+</script>
+</body>
+</html>
