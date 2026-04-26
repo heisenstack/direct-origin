@@ -17,24 +17,32 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-  # api:
+  api:
+    build:
+      context: ./coopmarket-api
+      dockerfile: Dockerfile
+    container_name: coopmarket-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-coopmarket-default-secret-key-change-in-production-min-32-chars}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-placeholder}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./coopmarket-api/uploads:/app/uploads
+
+  # frontend:
   #   build:
-  #     context: ./coopmarket-api
+  #     context: ./frontend
   #     dockerfile: Dockerfile
-  #   container_name: coopmarket-api
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
-  #   environment:
-  #     DB_HOST: postgres
-  #     DB_USER: ${DB_USER:-postgres}
-  #     DB_PASS: ${DB_PASS:-postgres}
-  #     JWT_SECRET: ${JWT_SECRET:-coopmarket-default-secret-key-change-in-production-min-32-chars}
-  #     OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-placeholder}
+  #   container_name: coopmarket-frontend
   #   ports:
-  #     - "8080:8080"
-  #   volumes:
-  #     - ./coopmarket-api/uploads:/app/uploads
+  #     - "4200:80"
 
 volumes:
   pgdata:

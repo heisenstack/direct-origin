@@ -2,6 +2,9 @@ package ma.coopmarket.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Min;
+
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -21,7 +24,7 @@ public class RegisterRequestCoop {
     private String phone;
 
     @NotBlank(message = "Role is required")
-    private String role; // COOP or BUYER
+    private String role; 
 
     @NotBlank(message = "Name is required")
     private String name;
@@ -32,7 +35,8 @@ public class RegisterRequestCoop {
     @NotBlank(message = "Description is required")
     private String description;
 
-    @NotBlank(message = "Number of members is required")
+@NotNull(message = "Number of members is required")
+@Min(value = 1, message = "The cooperative must have at least 1 member")
     private Long membersNumber;
 
     @NotBlank(message = "Category is required")

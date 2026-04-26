@@ -1,0 +1,696 @@
+<!-- ── Page Header ─────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-left">
+      <div class="ph-eyebrow"><span class="ph-star">★</span> Intelligence Artificielle · CoopMarket</div>
+      <h1 class="ph-title">Outils <em>IA</em> pour coopératives</h1>
+      <p class="ph-sub">Fiches produit multilingues, prévisions de demande, optimisation de prix et score de crédit — propulsés par GPT-4o.</p>
+    </div>
+    <div class="ph-stats">
+      <div class="ph-stat">
+        <div class="ph-stat-val">4</div>
+        <div class="ph-stat-label">Outils actifs</div>
+      </div>
+      <div class="ph-stat">
+        <div class="ph-stat-val">48h</div>
+        <div class="ph-stat-label">Délai moyen</div>
+      </div>
+      <div class="ph-stat">
+        <div class="ph-stat-val">+40%</div>
+        <div class="ph-stat-label">Rev. moyen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Tool Nav ─────────────────────────────────────────────── -->
+<nav class="tool-nav">
+  <button class="tool-tab" [class.active]="currentTab === 'sheet'" (click)="switchTab('sheet')">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M2 3.5H12M2 7H12M2 10.5H8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    Fiche Produit IA
+  </button>
+  <button class="tool-tab" [class.active]="currentTab === 'forecast'" (click)="switchTab('forecast')">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1" y="7" width="3" height="5" rx="0.7" stroke="currentColor" stroke-width="1.3"/>
+      <rect x="5.5" y="4" width="3" height="8" rx="0.7" stroke="currentColor" stroke-width="1.3"/>
+      <rect x="10" y="1" width="3" height="11" rx="0.7" stroke="currentColor" stroke-width="1.3"/>
+    </svg>
+    Prévisions de demande
+  </button>
+  <button class="tool-tab" [class.active]="currentTab === 'price'" (click)="switchTab('price')">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    Analyse de prix
+  </button>
+  <button class="tool-tab" [class.active]="currentTab === 'score'" (click)="switchTab('score')">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M7 1L8.5 5H13L9.5 7.5L11 12L7 9.5L3 12L4.5 7.5L1 5H5.5L7 1Z" fill="currentColor"/>
+    </svg>
+    CoopScore
+    <span class="tab-badge">72</span>
+  </button>
+  <button class="tool-tab" [class.active]="currentTab === 'assistant'" (click)="switchTab('assistant')" style="margin-left:auto;">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M5.5 6C5.5 5.17 6.17 4.5 7 4.5C7.83 4.5 8.5 5.17 8.5 6C8.5 6.83 7.83 7.5 7 7.5V8.5"
+        stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="7" cy="10" r="0.6" fill="currentColor"/>
+    </svg>
+    Conseiller IA
+    <span class="chip chip-clay" style="font-size:9px;padding:1px 6px;">Nouveau</span>
+  </button>
+</nav>
+
+<!-- ── Tool Content ─────────────────────────────────────────── -->
+<div class="tool-content">
+
+  <!-- ══ PANEL 1: FICHE PRODUIT ══ -->
+  <div class="panel" [class.active]="currentTab === 'sheet'">
+    <div class="grid-2">
+
+      <!-- Input -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-clay">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 4H13M3 8H13M3 12H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Informations produit</div>
+              <div class="card-subtitle">Renseignez les détails de base</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nom du produit</label>
+              <input type="text" [(ngModel)]="sheetData.name" placeholder="ex: Huile d'Argan Bio Premium">
+            </div>
+            <div class="form-group">
+              <label>Catégorie</label>
+              <select [(ngModel)]="sheetData.category">
+                <option value="Argan">🫙 Argan</option>
+                <option value="Safran">🌸 Safran</option>
+                <option value="Olive">🫒 Huile d'olive</option>
+                <option value="Miel">🍯 Miel</option>
+                <option value="Artisanat">🧺 Artisanat</option>
+                <option value="Rose">🌹 Rose</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Unité de vente</label>
+              <select [(ngModel)]="sheetData.unit">
+                <option>Litre (L)</option>
+                <option>Kilogramme (kg)</option>
+                <option>Gramme (g)</option>
+                <option>Pièce (unité)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Prix unitaire (MAD)</label>
+              <input type="number" [(ngModel)]="sheetData.price" min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Région d'origine</label>
+              <input type="text" [(ngModel)]="sheetData.region" placeholder="ex: Souss-Massa">
+            </div>
+            <div class="form-group">
+              <label>Certifications</label>
+              <input type="text" [(ngModel)]="sheetData.certs" placeholder="ex: Bio, IGP...">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>Description brute (optionnel)</label>
+              <textarea [(ngModel)]="sheetData.desc"></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>Langues de sortie</label>
+              <div class="lang-checkboxes">
+                <label class="check-label">
+                  <input type="checkbox" [(ngModel)]="langFr" style="accent-color:var(--clay);"> 🇫🇷 Français
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" [(ngModel)]="langEn" style="accent-color:var(--clay);"> 🇬🇧 English
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" [(ngModel)]="langAr" style="accent-color:var(--clay);"> 🇲🇦 العربية
+                </label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-clay btn-full" [disabled]="isGeneratingSheet || !sheetData.name" (click)="generateSheet()">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1L8.8 5.2H13L9.5 7.8L11 12L7 9.5L3 12L4.5 7.8L1 5.2H5.2L7 1Z" fill="currentColor"/>
+            </svg>
+            {{ isGeneratingSheet ? 'Génération en cours…' : 'Générer la fiche produit avec l\'IA' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-gold">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L10 6.5H15.5L11 9.5L13 15L8 12L3 15L5 9.5L0.5 6.5H6L8 1Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Fiche générée par l'IA</div>
+              <div class="card-subtitle">Prête à copier · Multilingue</div>
+            </div>
+          </div>
+          <button *ngIf="sheetResult" class="copy-btn" [class.copied]="isSheetCopied" (click)="copySheet()">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+              <rect x="4" y="4" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M10 4V2.5A1.5 1.5 0 008.5 1H2.5A1.5 1.5 0 001 2.5V8.5A1.5 1.5 0 002.5 10H4"
+                stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            {{ isSheetCopied ? '✓ Copié' : 'Copier' }}
+          </button>
+        </div>
+        <div class="card-body">
+          <!-- Lang tabs -->
+          <div class="lang-tabs" *ngIf="sheetResult">
+            <button *ngFor="let lang of sheetResultLangs"
+              class="lang-tab" [class.active]="currentSheetLang === lang"
+              (click)="currentSheetLang = lang; updateCurrentSheetText()">
+              {{ lang === 'fr' ? '🇫🇷 FR' : lang === 'en' ? '🇬🇧 EN' : '🇲🇦 AR' }}
+            </button>
+          </div>
+          <!-- States -->
+          <div class="ai-output">
+            <div class="ai-empty" *ngIf="!sheetResult && !isGeneratingSheet">
+              Renseignez les détails du produit et cliquez sur « Générer » pour obtenir une fiche commerciale professionnelle en quelques secondes.
+            </div>
+            <div class="spinner-wrap" *ngIf="isGeneratingSheet">
+              <div class="spinner"></div>
+              <span>Génération de la fiche en cours…</span>
+            </div>
+            <div *ngIf="sheetResult && !isGeneratingSheet">
+              <div class="ai-output-label">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1L7.5 4.5H11L8 6.8L9.5 10L6 8L2.5 10L4 6.8L1 4.5H4.5L6 1Z" fill="#D4902A"/>
+                </svg>
+                {{ currentSheetLang === 'fr' ? 'Fiche commerciale · Français' : currentSheetLang === 'en' ? 'Product Sheet · English' : 'بطاقة المنتج · عربي' }}
+              </div>
+              <div class="ai-output-text" [attr.dir]="currentSheetLang === 'ar' ? 'rtl' : null">{{ currentSheetText }}</div>
+            </div>
+          </div>
+          <!-- Keywords -->
+          <div *ngIf="sheetKeywords.length" class="chips" style="margin-top:14px;">
+            <span *ngFor="let kw of sheetKeywords" class="chip chip-olive">{{ kw }}</span>
+          </div>
+          <div *ngIf="sheetStatus" style="font-size:12px;color:var(--olive);margin-top:10px;font-weight:600;">{{ sheetStatus }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 2: FORECAST ══ -->
+  <div class="panel" [class.active]="currentTab === 'forecast'">
+    <div class="grid-2">
+
+      <!-- Controls -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-olive">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="1" y="8" width="4" height="7" rx="0.9" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="6" y="5" width="4" height="10" rx="0.9" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="11" y="1" width="4" height="14" rx="0.9" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Paramètres de prévision</div>
+              <div class="card-subtitle">Choisissez votre produit et horizon</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="section-label">Sélectionnez un produit</div>
+          <div class="product-select-list">
+            <div class="product-option" [class.selected]="forecastData.product === 'argan'" (click)="forecastData.product = 'argan'">
+              <div class="product-emoji">🫙</div>
+              <div class="product-info">
+                <div class="product-name">Huile d'Argan Bio Premium</div>
+                <div class="product-meta">95 MAD/L · Stock 500L</div>
+              </div>
+            </div>
+            <div class="product-option" [class.selected]="forecastData.product === 'miel'" (click)="forecastData.product = 'miel'">
+              <div class="product-emoji">🍯</div>
+              <div class="product-info">
+                <div class="product-name">Miel de Thym de l'Atlas</div>
+                <div class="product-meta">180 MAD/kg · Stock 80kg</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row" style="margin-top:16px;">
+            <div class="form-group">
+              <label>Horizon de prévision</label>
+              <select [(ngModel)]="forecastData.horizon">
+                <option value="3">3 mois</option>
+                <option value="6">6 mois</option>
+                <option value="12">12 mois</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Marché cible</label>
+              <select [(ngModel)]="forecastData.market">
+                <option>Maroc (B2B)</option>
+                <option>Europe (Export)</option>
+                <option>Moyen-Orient</option>
+                <option>Tous marchés</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-olive btn-full" [disabled]="isGeneratingForecast" (click)="generateForecast()">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1L8.8 5.2H13L9.5 7.8L11 12L7 9.5L3 12L4.5 7.8L1 5.2H5.2L7 1Z" fill="currentColor"/>
+            </svg>
+            {{ isGeneratingForecast ? 'Analyse en cours…' : 'Générer les prévisions IA' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Chart + Insight -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-olive">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12L6 7L9 9.5L13 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="13" cy="4" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Courbe de demande</div>
+              <div class="card-subtitle">Historique + prévision sur {{ forecastData.horizon }} mois</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap">
+            <canvas id="forecast-chart"></canvas>
+          </div>
+          <div class="forecast-legend">
+            <div class="legend-item">
+              <div class="legend-dot olive"></div> Ventes réelles
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot clay-dash"></div> Prévision IA
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="insight-card">
+              <div class="insight-icon">💡</div>
+              <div>
+                <div class="insight-title">Analyse IA</div>
+                <div class="insight-text">
+                  {{ forecastResult?.insight || 'Cliquez sur « Générer les prévisions IA » pour recevoir une analyse personnalisée de la demande et des recommandations de production.' }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Forecast KPIs -->
+          <div *ngIf="forecastResult" class="forecast-kpis">
+            <div class="forecast-stat-card">
+              <div class="fsc-label">Pic de demande</div>
+              <div class="fsc-val clay">{{ forecastResult.peakMonth }}</div>
+            </div>
+            <div class="forecast-stat-card">
+              <div class="fsc-label">Croissance prévue</div>
+              <div class="fsc-val olive">{{ forecastResult.growth }}</div>
+            </div>
+            <div class="forecast-stat-card">
+              <div class="fsc-label">Stock recommandé</div>
+              <div class="fsc-val gold">{{ forecastResult.recommendedStock }} unités</div>
+            </div>
+          </div>
+          <div *ngIf="forecastStatus" style="font-size:12px;color:var(--olive);margin-top:10px;font-weight:600;">{{ forecastStatus }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 3: PRICE ══ -->
+  <div class="panel" [class.active]="currentTab === 'price'">
+    <div class="grid-2">
+
+      <!-- Input -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-clay">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M8 5V8L10 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Paramètres d'analyse</div>
+              <div class="card-subtitle">Obtenez une recommandation de prix optimale</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Produit</label>
+              <select [(ngModel)]="priceData.product">
+                <option value="argan">Huile d'Argan Bio (par L)</option>
+                <option value="safran">Safran de Taliouine (par g)</option>
+                <option value="miel">Miel de Thym (par kg)</option>
+                <option value="olive">Huile d'Olive (par L)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Votre prix actuel (MAD)</label>
+              <input type="number" [(ngModel)]="priceData.currentPrice" min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Quantité demandée</label>
+              <input type="number" [(ngModel)]="priceData.qty" min="1">
+            </div>
+            <div class="form-group">
+              <label>Marché cible</label>
+              <select [(ngModel)]="priceData.market">
+                <option>Maroc (B2B)</option>
+                <option>France / UE</option>
+                <option>Moyen-Orient</option>
+                <option>USA / Canada</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Grade / Qualité</label>
+              <select [(ngModel)]="priceData.grade">
+                <option>Grade 1 / Premium</option>
+                <option>Grade 2 / Standard</option>
+                <option>Biologique certifié</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-clay btn-full" [disabled]="isAnalyzingPrice" (click)="analyzePrice()">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1L8.8 5.2H13L9.5 7.8L11 12L7 9.5L3 12L4.5 7.8L1 5.2H5.2L7 1Z" fill="currentColor"/>
+            </svg>
+            {{ isAnalyzingPrice ? 'Analyse en cours…' : 'Analyser et optimiser le prix' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-gold">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 13L8 3L13 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.5 10H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Recommandation de prix</div>
+              <div class="card-subtitle">{{ priceResult ? 'Recommandation : ' + priceResult.priceRecommended + ' MAD/unité' : 'En attente d\'analyse…' }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ai-output" *ngIf="!priceResult && !isAnalyzingPrice">
+            <div class="ai-empty">Renseignez vos paramètres et lancez l'analyse pour recevoir une recommandation de prix basée sur le marché actuel.</div>
+          </div>
+          <div class="spinner-wrap" *ngIf="isAnalyzingPrice">
+            <div class="spinner"></div><span>Analyse des prix en cours…</span>
+          </div>
+          <div *ngIf="priceResult && !isAnalyzingPrice">
+            <div class="price-result">
+              <div>
+                <div class="price-val">{{ priceResult.priceRecommended }} <span>MAD/unité</span></div>
+                <div class="price-label">Prix suggéré par l'IA</div>
+              </div>
+              <div class="price-range">
+                <div class="price-range-item">
+                  <div class="price-range-val">{{ priceResult.priceLow }}</div>
+                  <div class="price-range-lbl">Min marché</div>
+                </div>
+                <div class="price-range-item">
+                  <div class="price-range-val">{{ priceResult.priceHigh }}</div>
+                  <div class="price-range-lbl">Max marché</div>
+                </div>
+              </div>
+            </div>
+            <div class="section-label" style="margin-bottom:8px;">Comparatif marché</div>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Produit / Source</th>
+                  <th>Prix (MAD)</th>
+                  <th>Positionnement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of priceResult.marketPrices">
+                  <td>{{ row.label }}</td>
+                  <td>{{ row.price }} MAD</td>
+                  <td><div class="price-bar-wrap"><div class="price-bar-fill" [style.width.%]="row.pct"></div></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="ai-output" style="margin-top:16px;">
+              <div class="ai-output-label">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1L7.5 4.5H11L8 6.8L9.5 10L6 8L2.5 10L4 6.8L1 4.5H4.5L6 1Z" fill="#D4902A"/>
+                </svg>
+                Analyse IA
+              </div>
+              <div class="ai-output-text">{{ priceResult.analysis }}</div>
+            </div>
+          </div>
+          <div *ngIf="priceStatus" style="font-size:12px;color:var(--olive);margin-top:10px;font-weight:600;">{{ priceStatus }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 4: COOPSCORE ══ -->
+  <div class="panel" [class.active]="currentTab === 'score'">
+    <div class="grid-2">
+
+      <!-- Score gauge -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-gold">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L10 6.5H15.5L11 9.5L13 15L8 12L3 15L5 9.5L0.5 6.5H6L8 1Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Votre CoopScore</div>
+              <div class="card-subtitle">Score de confiance & d'accès au crédit</div>
+            </div>
+          </div>
+          <span class="chip chip-olive">Mis à jour aujourd'hui</span>
+        </div>
+        <div class="card-body">
+          <div class="gauge-wrap">
+            <svg width="220" height="130" viewBox="0 0 220 130">
+              <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#E8DCC8" stroke-width="12" stroke-linecap="round"/>
+              <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="url(#gaugeGrad)"
+                stroke-width="12" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="83"/>
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5C6B2E"/>
+                  <stop offset="100%" stop-color="#C4603A"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="gauge-num">72</div>
+            <div class="gauge-label">CoopScore / 100</div>
+          </div>
+
+          <div class="section-label">Détail des critères</div>
+          <div class="score-breakdown">
+            <div class="score-row" *ngFor="let criterion of scoreCriteria">
+              <div class="score-row-label">{{ criterion.label }}</div>
+              <div class="score-bar-wrap">
+                <div class="score-bar-fill" [class]="criterion.color" [style.width.%]="criterion.value"></div>
+              </div>
+              <div class="score-row-val">{{ criterion.value }}</div>
+            </div>
+          </div>
+
+          <div class="eligibility-card">
+            <div class="elig-icon">✓</div>
+            <div>
+              <div class="elig-title">Éligible au financement Al Amana</div>
+              <div class="elig-sub">Score minimum requis : 65/100. Votre score de 72 vous donne accès à un crédit de trésorerie jusqu'à <strong>50 000 MAD</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Recommendations -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon icon-gold">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L10 6.5H15.5L11 9.5L13 15L8 12L3 15L5 9.5L0.5 6.5H6L8 1Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Recommandations IA pour améliorer votre score</div>
+              <div class="card-subtitle">Objectif : atteindre 85/100</div>
+            </div>
+          </div>
+          <button class="btn btn-clay btn-sm" [disabled]="isGettingScoreAdvice" (click)="getScoreAdvice()">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+              <path d="M6 1L7.5 4.5H11L8 6.8L9.5 10L6 8L2.5 10L4 6.8L1 4.5H4.5L6 1Z" fill="currentColor"/>
+            </svg>
+            Analyser
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="progress-bar-wrap">
+            <div class="progress-header">
+              <span>Progression vers 85</span>
+              <span>72 / 85</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:84.7%"></div>
+            </div>
+          </div>
+          <div class="ai-output">
+            <div class="ai-empty" *ngIf="!scoreAdvice && !isGettingScoreAdvice">
+              Cliquez sur « Analyser » pour recevoir des recommandations personnalisées de l'IA afin d'améliorer votre CoopScore et votre accès au crédit.
+            </div>
+            <div class="spinner-wrap" *ngIf="isGettingScoreAdvice">
+              <div class="spinner"></div><span>Analyse de votre profil en cours…</span>
+            </div>
+            <div *ngIf="scoreAdvice && !isGettingScoreAdvice">
+              <div class="ai-output-label">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1L7.5 4.5H11L8 6.8L9.5 10L6 8L2.5 10L4 6.8L1 4.5H4.5L6 1Z" fill="#D4902A"/>
+                </svg>
+                Recommandations IA
+              </div>
+              <div class="ai-output-text">{{ scoreAdvice }}</div>
+            </div>
+          </div>
+          <div *ngIf="scoreActions.length" style="margin-top:16px;">
+            <div class="section-label">Actions prioritaires</div>
+            <div class="score-actions">
+              <div class="action-item" *ngFor="let action of scoreActions">
+                <div class="action-label">{{ action.label }}</div>
+                <span class="chip" [ngClass]="action.color">{{ action.pts }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 5: CONSEILLER IA ══ -->
+  <div class="panel" [class.active]="currentTab === 'assistant'">
+    <div class="chat-wrap">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="card-icon" style="background:linear-gradient(135deg,var(--clay-bg),var(--amber-bg));color:var(--clay);">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M6 6.5C6 5.67 6.67 5 7.5 5H8.5C9.33 5 10 5.67 10 6.5C10 7.17 9.6 7.73 9 7.93V8.5"
+                  stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="8.5" cy="10.5" r="0.7" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">Conseiller IA CoopMarket</div>
+              <div class="card-subtitle">Posez vos questions sur vos produits, marchés, exports…</div>
+            </div>
+          </div>
+          <div class="online-badge">
+            <div class="online-dot"></div>
+            En ligne
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" #chatMessagesRef>
+          <!-- Welcome -->
+          <div class="msg-row msg-ai">
+            <div class="msg-avatar ia-av">IA</div>
+            <div class="msg-bubble msg-bubble-ai">
+              <p>Bonjour Fatima 👋 Je suis votre conseiller IA CoopMarket.</p>
+              <p style="margin-top:6px;">Je peux vous aider avec :</p>
+              <div class="quick-chips">
+                <button class="quick-chip" (click)="sendQuick('Comment exporter mon huile d\'argan vers l\'Europe ?')">🌍 Export UE</button>
+                <button class="quick-chip" (click)="sendQuick('Quels sont les certifications recommandées pour l\'argan bio ?')">📋 Certifications</button>
+                <button class="quick-chip" (click)="sendQuick('Comment améliorer ma réactivité aux RFQ ?')">⚡ Réactivité RFQ</button>
+                <button class="quick-chip" (click)="sendQuick('Quel conditionnement choisir pour l\'export ?')">📦 Conditionnement</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic messages -->
+          <ng-container *ngFor="let msg of chatMessages">
+            <div class="msg-row" [class.msg-ai]="msg.role === 'assistant'" [class.msg-user]="msg.role === 'user'">
+              <div class="msg-avatar" [class.ia-av]="msg.role === 'assistant'" [class.user-av]="msg.role === 'user'">
+                {{ msg.role === 'assistant' ? 'IA' : 'FA' }}
+              </div>
+              <div class="msg-bubble" [class.msg-bubble-ai]="msg.role === 'assistant'" [class.msg-bubble-user]="msg.role === 'user'"
+                [innerHTML]="msg.role === 'assistant' ? msg.content.replace('\n', '<br>') : msg.content">
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- Thinking -->
+          <div class="msg-row msg-ai" *ngIf="isChatLoading">
+            <div class="msg-avatar ia-av">IA</div>
+            <div class="msg-bubble msg-bubble-ai thinking-bubble">
+              <div class="spinner" style="width:12px;height:12px;"></div>
+              <span style="font-size:12px;color:var(--ink3);">En cours…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input -->
+        <div class="chat-input-row">
+          <textarea #chatInputRef class="chat-textarea" placeholder="Posez votre question à l'IA…"
+            [(ngModel)]="chatInput"
+            (keydown)="chatKeyDown($event)"
+            rows="1"></textarea>
+          <button class="btn btn-clay" [disabled]="isChatLoading || !chatInput.trim()" (click)="sendChatMessage()" style="height:42px;flex-shrink:0;">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M12 7L2 2L4 7L2 12L12 7Z" fill="currentColor"/>
+            </svg>
+            Envoyer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

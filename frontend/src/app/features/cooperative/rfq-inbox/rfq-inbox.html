@@ -1,0 +1,239 @@
+<div class="page">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <div class="header-top">
+            <div>
+                <h1 class="header-title">Boîte de demandes</h1>
+                <p class="header-sub">Gérez les demandes de devis de vos acheteurs</p>
+            </div>
+        </div>
+        <div class="summary-pills">
+            <button class="pill pill-all" [class.active]="activeFilter === 'ALL'" (click)="setFilter('ALL')">
+                Toutes <span class="pill-count">{{ rfqs.length }}</span>
+            </button>
+            <button class="pill pill-pending" [class.active]="activeFilter === 'PENDING'"
+                (click)="setFilter('PENDING')">
+                En attente <span class="pill-count">{{ countOf('PENDING') }}</span>
+            </button>
+            <button class="pill pill-accepted" [class.active]="activeFilter === 'ACCEPTED'"
+                (click)="setFilter('ACCEPTED')">
+                Acceptées <span class="pill-count">{{ countOf('ACCEPTED') }}</span>
+            </button>
+            <button class="pill pill-declined" [class.active]="activeFilter === 'DECLINED'"
+                (click)="setFilter('DECLINED')">
+                Refusées <span class="pill-count">{{ countOf('DECLINED') }}</span>
+            </button>
+            <button class="pill pill-ordered" [class.active]="activeFilter === 'ORDERED'"
+                (click)="setFilter('ORDERED')">
+                Commandées <span class="pill-count">{{ countOf('ORDERED') }}</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="body">
+
+        <!-- ── RFQ list ── -->
+        <div class="list-col">
+
+            @if (filtered.length === 0) {
+            <div class="empty">
+                <span class="empty-emoji">📭</span>
+                <p class="empty-title">Aucune demande</p>
+                <p class="empty-sub">Aucune demande dans cette catégorie pour l'instant.</p>
+            </div>
+            }
+
+            @for (rfq of filtered; track rfq.id) {
+            <div class="rfq-card" [class.selected]="selectedRfq?.id === rfq.id" (click)="selectRfq(rfq)">
+                <div class="rfq-card-head">
+                    <div class="buyer-av" [style.background]="rfq.buyer.color">{{ rfq.buyer.initials }}</div>
+                    <div class="rfq-meta">
+                        <div class="rfq-buyer">{{ rfq.buyer.name }}</div>
+                        <div class="rfq-product">{{ rfq.product.name }} · {{ rfq.quantity }} {{ rfq.unit }}</div>
+                    </div>
+                    <div class="rfq-right">
+                        <span class="rfq-date">{{ rfq.date }}</span>
+                        <span class="badge" [ngClass]="getBadgeClass(rfq.status)">
+                            <span class="badge-dot"></span>{{ getBadgeLabel(rfq.status) }}
+                        </span>
+                    </div>
+                </div>
+                <div class="rfq-card-foot">
+                    <span class="rfq-stat"><span class="rfq-stat-val">{{ rfq.quantity }} {{ rfq.unit
+                            }}</span>&nbsp;demandés</span>
+                    <span class="rfq-stat-dot">·</span>
+                    <span class="rfq-stat">Livraison <span class="rfq-stat-val">&nbsp;{{ rfq.deliveryDate
+                            }}</span></span>
+                    @if (rfq.status === 'PENDING' && rfq.aiSuggestedPrice) {
+                    <span class="rfq-stat-dot">·</span>
+                    <span class="rfq-stat">Prix IA <span class="rfq-stat-val price-clay">&nbsp;{{ rfq.aiSuggestedPrice
+                            }} MAD/{{ rfq.unit }}</span></span>
+                    }
+                    @if (rfq.status === 'ORDERED') {
+                    <span class="rfq-stat-dot">·</span>
+                    <span class="rfq-stat">Commande <span class="rfq-stat-val">&nbsp;{{ rfq.orderRef }}</span></span>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- ── Detail panel ── -->
+        <div class="detail-panel">
+
+            @if (!selectedRfq) {
+            <div class="detail-card">
+                <div class="empty" style="padding:4rem 1rem">
+                    <span class="empty-emoji">👆</span>
+                    <p class="empty-title">Sélectionnez une demande</p>
+                    <p class="empty-sub">Cliquez sur une demande pour voir les détails et agir.</p>
+                </div>
+            </div>
+            }
+
+            @if (selectedRfq) {
+            <div class="detail-card">
+
+                <div class="detail-header">
+                    <p class="detail-title">Demande de {{ selectedRfq.buyer.name }}</p>
+                    <p class="detail-sub">{{ selectedRfq.date }} · RFQ #CM-00{{ selectedRfq.id }}</p>
+                </div>
+
+                <div class="detail-body">
+
+                    <!-- Product -->
+                    <div class="product-row">
+                        <div class="product-img">{{ selectedRfq.product.emoji }}</div>
+                        <div>
+                            <div class="product-name">{{ selectedRfq.product.name }}</div>
+                            <div class="product-coop">Coop. Tizougarine · {{ selectedRfq.product.category }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Info grid -->
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="ib-label">Quantité</div>
+                            <div><span class="ib-val">{{ selectedRfq.quantity }}</span> <span class="ib-unit">{{
+                                    selectedRfq.unit }}</span></div>
+                        </div>
+                        <div class="info-box">
+                            <div class="ib-label">Livraison souhaitée</div>
+                            <div class="ib-val-sm">{{ selectedRfq.deliveryDate }}</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="ib-label">Prix catalogue</div>
+                            <div><span class="ib-val">{{ selectedRfq.catalogPrice }}</span> <span class="ib-unit">MAD/{{
+                                    selectedRfq.unit }}</span></div>
+                        </div>
+                        <div class="info-box">
+                            <div class="ib-label">Total estimé</div>
+                            <div><span class="ib-val">{{ formatPrice(selectedRfq.totalEstimated) }}</span> <span
+                                    class="ib-unit">MAD</span></div>
+                        </div>
+                    </div>
+
+                    <!-- AI price -->
+                    @if (selectedRfq.aiSuggestedPrice) {
+                    <div class="ai-box">
+                        <div class="ai-label">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 1L7.5 4.5H11L8 6.5L9.5 10L6 8L2.5 10L4 6.5L1 4.5H4.5L6 1Z" fill="#C4603A" />
+                            </svg>
+                            Prix suggéré par l'IA
+                        </div>
+                        <div>
+                            <span class="ai-val">{{ selectedRfq.aiSuggestedPrice }}</span>
+                            <span style="font-size:12px;color:#A08060;font-weight:500"> MAD / {{ selectedRfq.unit
+                                }}</span>
+                        </div>
+                        <div class="ai-note">Basé sur {{ selectedRfq.quantity }} {{ selectedRfq.unit }} · historique
+                            marché · saisonnalité</div>
+                    </div>
+                    }
+
+                    <!-- Message -->
+                    <div class="msg-box">
+                        <div class="msg-label">Message de l'acheteur</div>
+                        <p class="msg-text">{{ selectedRfq.message }}</p>
+                    </div>
+
+                    <!-- Buyer -->
+                    <div class="buyer-row">
+                        <div class="buyer-av-lg" [style.background]="selectedRfq.buyer.color">{{
+                            selectedRfq.buyer.initials }}</div>
+                        <div>
+                            <div class="buyer-name">{{ selectedRfq.buyer.name }}</div>
+                            <div class="buyer-meta">{{ selectedRfq.buyer.meta }}</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Actions -->
+                <div class="actions" style="padding-top:1rem">
+
+                    @if (selectedRfq.status === 'PENDING') {
+                    <button class="btn-accept" (click)="accept(selectedRfq)" [disabled]="isProcessing">
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                            <path d="M3 7.5L6 10.5L12 4.5" stroke="#FBF7F2" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        {{ isProcessing ? 'Traitement…' : 'Accepter → Créer la commande' }}
+                    </button>
+                    <button class="btn-decline" (click)="decline(selectedRfq)" [disabled]="isProcessing">
+                        Refuser la demande
+                    </button>
+                    <p class="action-note">En acceptant, une commande est automatiquement créée et l'acheteur est
+                        notifié.</p>
+                    }
+
+                    @if (selectedRfq.status === 'ACCEPTED') {
+                    <div class="order-banner">
+                        <div class="order-banner-icon">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M2.5 7L5.5 10L11.5 4" stroke="#FBF7F2" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="order-banner-text">Demande acceptée</div>
+                            <div class="order-banner-sub">En attente de création de commande</div>
+                        </div>
+                    </div>
+                    <div class="btn-disabled">Demande acceptée — en cours de traitement</div>
+                    }
+
+                    @if (selectedRfq.status === 'ORDERED') {
+                    <div class="order-banner">
+                        <div class="order-banner-icon">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M2.5 7L5.5 10L11.5 4" stroke="#FBF7F2" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="order-banner-text">Commande {{ selectedRfq.orderRef }} créée</div>
+                            <div class="order-banner-sub">{{ selectedRfq.buyer.name }} · {{ selectedRfq.quantity }} {{
+                                selectedRfq.unit }} · {{ formatPrice(selectedRfq.totalEstimated) }} MAD</div>
+                        </div>
+                    </div>
+                    <div class="btn-disabled">Demande traitée — aucune action requise</div>
+                    }
+
+                    @if (selectedRfq.status === 'DECLINED') {
+                    <div class="btn-disabled" style="background:#FDE8E8;color:#B43C3C;border-color:rgba(180,60,60,0.2)">
+                        Demande refusée
+                    </div>
+                    }
+
+                </div>
+            </div>
+            }
+
+        </div>
+    </div>
+</div>

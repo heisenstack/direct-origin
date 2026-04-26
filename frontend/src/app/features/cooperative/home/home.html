@@ -1,0 +1,487 @@
+<div class="page">
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+        <!-- Decorative grain overlay -->
+        <div class="hero-grain"></div>
+
+        <div class="hero-text">
+            <div class="hero-eyebrow">
+                <div class="hero-eyebrow-dot"></div>
+                Plateforme B2B · Maroc Authentique
+            </div>
+            <h1 class="hero-title">Le marché direct des<br><em>coopératives marocaines</em></h1>
+            <p class="hero-sub">
+                Connectez-vous directement avec des coopératives vérifiées.
+                Argan, safran, huile d'olive, miel — approvisionnement traçable, prix justes, impact réel.
+            </p>
+            <div class="hero-actions">
+                <a class="btn-primary" routerLink="/products">Explorer le marketplace</a>
+                <a class="btn-ghost" routerLink="/register">Inscrire ma coopérative</a>
+            </div>
+            <div class="hero-stats">
+                @for (s of stats; track s.label) {
+                <div class="h-stat">
+                    <div class="h-stat-val">{{ s.value }}</div>
+                    <div class="h-stat-label">{{ s.label }}</div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Stacked preview card -->
+        <div class="hero-visual">
+            <div class="hero-card-stack">
+                <div class="h-card h-card-back"></div>
+                <div class="h-card h-card-mid"></div>
+                <div class="h-card h-card-front">
+                    <div class="hc-img bg-argan">
+                        <span>🫙</span>
+                        <div class="hc-vbadge">
+                            <div class="hc-vdot"></div><span class="hc-vtxt">Vérifié</span>
+                        </div>
+                    </div>
+                    <div class="hc-name">Huile d'Argan Bio Premium</div>
+                    <div class="hc-coop">
+                        <div class="hc-dot"></div>Coop. Tizougarine · Souss-Massa
+                    </div>
+                    <div class="hc-foot">
+                        <div><span class="hc-price">95,00 </span><span class="hc-unit">MAD/L</span></div>
+                        <span class="hc-stock">500 L dispo.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating notification pill -->
+            <div class="hero-notif">
+                <div class="notif-avatar" style="background:#5C6B2E">SK</div>
+                <div class="notif-text">
+                    <span class="notif-bold">Nouveau devis reçu</span>
+                    <span class="notif-sub">Coop. Souktana · il y a 2 min</span>
+                </div>
+                <div class="notif-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Trusted by band ── -->
+    <div class="trust-band">
+        <span class="trust-label">Utilisé par des acheteurs de</span>
+        <div class="trust-logos">
+            <span class="trust-logo">🇫🇷 Paris</span>
+            <div class="trust-sep"></div>
+            <span class="trust-logo">🇧🇪 Bruxelles</span>
+            <div class="trust-sep"></div>
+            <span class="trust-logo">🇩🇪 Berlin</span>
+            <div class="trust-sep"></div>
+            <span class="trust-logo">🇬🇧 Londres</span>
+            <div class="trust-sep"></div>
+            <span class="trust-logo">🇦🇪 Dubaï</span>
+            <div class="trust-sep"></div>
+            <span class="trust-logo">🇺🇸 New York</span>
+        </div>
+    </div>
+
+    <!-- ── Dual audience split ── -->
+    <section class="audience-split">
+        <!-- Buyers -->
+        <div class="audience-card audience-buyer">
+            <div class="aud-eyebrow">Pour les acheteurs</div>
+            <h2 class="aud-title">Sourcez en direct,<br>sans intermédiaires</h2>
+            <ul class="aud-list">
+                <li>
+                    <div class="aud-check">✓</div>
+                    <div>
+                        <span class="aud-item-title">Produits certifiés & traçables</span>
+                        <span class="aud-item-sub">Chaque lot est lié à sa coopérative d'origine</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="aud-check">✓</div>
+                    <div>
+                        <span class="aud-item-title">Demandes de devis en 1 clic</span>
+                        <span class="aud-item-sub">Réponse garantie sous 48h par la coopérative</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="aud-check">✓</div>
+                    <div>
+                        <span class="aud-item-title">Prix justes, sans surprises</span>
+                        <span class="aud-item-sub">Tarifs directs producteurs, marges transparentes</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="aud-check">✓</div>
+                    <div>
+                        <span class="aud-item-title">Fiches en français & anglais</span>
+                        <span class="aud-item-sub">Documentation prête pour votre import</span>
+                    </div>
+                </li>
+            </ul>
+            <a class="aud-btn aud-btn-buyer" routerLink="/products">Explorer le marketplace →</a>
+        </div>
+
+        <!-- Coops -->
+        <div class="audience-card audience-coop">
+            <div class="aud-eyebrow aud-eyebrow-coop">Pour les coopératives</div>
+            <h2 class="aud-title aud-title-light">Vendez à l'international,<br>sans effort marketing</h2>
+            <ul class="aud-list aud-list-light">
+                <li>
+                    <div class="aud-check aud-check-coop">✓</div>
+                    <div>
+                        <span class="aud-item-title aud-item-light">Vitrine professionnelle offerte</span>
+                        <span class="aud-item-sub aud-item-sub-light">Profil coopérative + catalogue produits
+                            complet</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="aud-check aud-check-coop">✓</div>
+                    <div>
+                        <span class="aud-item-title aud-item-light">Fiches IA multilingues</span>
+                        <span class="aud-item-sub aud-item-sub-light">Générez vos descriptions en FR, EN, AR en
+                            secondes</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="aud-check aud-check-coop">✓</div>
+                    <div>
+                        <span class="aud-item-title aud-item-light">Analyse de prix intelligente</span>
+                        <span class="aud-item-sub aud-item-sub-light">L'IA suggère des tarifs compétitifs et
+                            équitables</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="aud-check aud-check-coop">✓</div>
+                    <div>
+                        <span class="aud-item-title aud-item-light">Tableau de bord des demandes</span>
+                        <span class="aud-item-sub aud-item-sub-light">Gérez vos devis et commandes depuis un seul
+                            écran</span>
+                    </div>
+                </li>
+            </ul>
+            <a class="aud-btn aud-btn-coop" routerLink="/register">Inscrire ma coopérative →</a>
+        </div>
+    </section>
+
+    <!-- ── Categories ── -->
+    <section class="section">
+        <div class="section-head">
+            <h2 class="section-title">Explorer par catégorie</h2>
+            <a class="section-link" routerLink="/products">Voir tout →</a>
+        </div>
+        <div class="cat-grid">
+            @for (cat of categories; track cat.key) {
+            <a class="cat-card" [routerLink]="['/products']" [queryParams]="{ category: cat.key }">
+                <div class="cat-icon" [ngClass]="cat.bg">{{ cat.emoji }}</div>
+                <span class="cat-name">{{ cat.label }}</span>
+                <span class="cat-count">{{ cat.count }} produits</span>
+            </a>
+            }
+        </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- ── Featured products ── -->
+    <section class="section">
+        <div class="section-head">
+            <h2 class="section-title">Produits en vedette</h2>
+            <a class="section-link" routerLink="/products">Voir tout →</a>
+        </div>
+        <div class="product-grid">
+            @for (p of featuredProducts; track p.id) {
+            <div class="pc" [routerLink]="['/products', p.id]">
+                <div class="pc-img" [ngClass]="p.bg">
+                    {{ p.emoji }}
+                    @if (p.verified) {
+                    <div class="vbadge">
+                        <div class="vdot"></div><span class="vtxt">Vérifié</span>
+                    </div>
+                    }
+                </div>
+                <div class="pc-body">
+                    <span class="pc-cat">{{ p.category }}</span>
+                    <p class="pc-name">{{ p.name }}</p>
+                    <p class="pc-coop"><span class="pc-dot"></span>{{ p.coop }}</p>
+                    <div class="pc-foot">
+                        <div>
+                            <span class="pc-price">{{ formatPrice(p.price) }} </span>
+                            <span class="pc-unit">MAD/{{ p.unit }}</span>
+                        </div>
+                        <span class="pc-stock" [class.s-ok]="!isLowStock(p.stock)" [class.s-low]="isLowStock(p.stock)">
+                            {{ p.stock }} {{ p.stockUnit }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- ── How it works ── -->
+    <section class="how-section">
+        <div class="how-header">
+            <div class="how-eyebrow">Simple & rapide</div>
+            <h2 class="how-title">Commandez en 3 étapes</h2>
+        </div>
+        <div class="how-grid">
+            <div class="how-step">
+                <div class="how-num">01</div>
+                <div class="how-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+                        <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+                        <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+                        <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <h3 class="how-step-title">Parcourez le catalogue</h3>
+                <p class="how-step-desc">Filtrez par catégorie, région ou certification. Chaque fiche inclut origines,
+                    analyses et photos.</p>
+            </div>
+            <div class="how-connector"></div>
+            <div class="how-step">
+                <div class="how-num">02</div>
+                <div class="how-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 3H17V13H11L10 16L9 13H3V3Z" stroke="currentColor" stroke-width="1.5"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3 class="how-step-title">Envoyez un devis</h3>
+                <p class="how-step-desc">Précisez vos quantités et délais. La coopérative reçoit votre demande et répond
+                    sous 48h.</p>
+            </div>
+            <div class="how-connector"></div>
+            <div class="how-step">
+                <div class="how-num">03</div>
+                <div class="how-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 10L8 15L17 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3 class="how-step-title">Confirmez & suivez</h3>
+                <p class="how-step-desc">Validez la commande, suivez son statut et accédez aux documents d'export
+                    directement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Why band ── -->
+    <div class="why-band">
+        <div class="why-inner">
+            <div class="why-band-title">Pourquoi CoopMarket ?</div>
+            <div class="why-grid">
+                @for (item of whyItems; track item.title) {
+                <div class="why-item">
+                    <div class="why-icon" [style.background]="item.color">
+                        <span class="why-emoji">{{ item.emoji }}</span>
+                    </div>
+                    <div class="why-title">{{ item.title }}</div>
+                    <div class="why-desc">{{ item.desc }}</div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ── AI Spotlight ── -->
+    <section class="ai-section">
+        <div class="ai-left">
+            <div class="ai-eyebrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M6 1L7.5 4.5H11L8 6.8L9.5 10L6 8L2.5 10L4 6.8L1 4.5H4.5L6 1Z" fill="#D4902A" />
+                </svg>
+                Intelligence Artificielle intégrée
+            </div>
+            <h2 class="ai-title">Des outils IA conçus<br>pour les coopératives</h2>
+            <p class="ai-sub">
+                Générez des fiches produit professionnelles, obtenez une analyse tarifaire du marché
+                et recevez des recommandations personnalisées — le tout en quelques secondes.
+            </p>
+            <div class="ai-features">
+                <div class="ai-feat">
+                    <div class="ai-feat-dot"></div>
+                    <span>Fiches multilingues (FR · EN · AR)</span>
+                </div>
+                <div class="ai-feat">
+                    <div class="ai-feat-dot"></div>
+                    <span>Analyse concurrentielle des prix</span>
+                </div>
+                <div class="ai-feat">
+                    <div class="ai-feat-dot"></div>
+                    <span>Suggestions d'amélioration de catalogue</span>
+                </div>
+                <div class="ai-feat">
+                    <div class="ai-feat-dot"></div>
+                    <span>Réponses automatiques aux demandes fréquentes</span>
+                </div>
+            </div>
+            <a class="ai-cta" routerLink="/register">Essayer les outils IA →</a>
+        </div>
+        <div class="ai-right">
+            <!-- AI mock interface -->
+            <div class="ai-mock">
+                <div class="ai-mock-header">
+                    <div class="ai-mock-dots">
+                        <div class="ai-dot"></div>
+                        <div class="ai-dot"></div>
+                        <div class="ai-dot"></div>
+                    </div>
+                    <span class="ai-mock-title">Outils IA · CoopMarket</span>
+                </div>
+                <div class="ai-mock-body">
+                    <div class="ai-prompt">
+                        <div class="ai-prompt-label">Générer une fiche produit pour :</div>
+                        <div class="ai-prompt-chip">🌸 Safran pur de Taliouine · Grade 1</div>
+                    </div>
+                    <div class="ai-result">
+                        <div class="ai-result-label">
+                            <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 1L7.5 4.5H11L8 6.8L9.5 10L6 8L2.5 10L4 6.8L1 4.5H4.5L6 1Z" fill="#D4902A" />
+                            </svg>
+                            Résultat IA
+                        </div>
+                        <p class="ai-result-text">
+                            <strong>Safran pur de Taliouine — Grade 1</strong><br>
+                            Récolté à 1 800m d'altitude dans la région de Drâa-Tafilalet, ce safran d'exception offre
+                            une teneur en crocine supérieure à 180 unités. Conditionnement sous vide disponible dès
+                            10g...
+                        </p>
+                        <div class="ai-result-langs">
+                            <span class="ai-lang ai-lang-active">FR</span>
+                            <span class="ai-lang">EN</span>
+                            <span class="ai-lang">AR</span>
+                        </div>
+                    </div>
+                    <div class="ai-price-box">
+                        <div class="ai-price-label">Analyse de prix</div>
+                        <div class="ai-price-row">
+                            <span class="ai-price-item">Marché local</span>
+                            <div class="ai-price-bar-wrap">
+                                <div class="ai-price-bar" style="width:68%"></div>
+                            </div>
+                            <span class="ai-price-val">24 000 MAD/kg</span>
+                        </div>
+                        <div class="ai-price-row">
+                            <span class="ai-price-item">Export UE</span>
+                            <div class="ai-price-bar-wrap">
+                                <div class="ai-price-bar ai-bar-gold" style="width:92%"></div>
+                            </div>
+                            <span class="ai-price-val">32 000 MAD/kg</span>
+                        </div>
+                        <div class="ai-price-suggest">💡 Recommandé : <strong>28 000–30 000 MAD/kg</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Featured coops ── -->
+    <section class="section">
+        <div class="section-head">
+            <h2 class="section-title">Coopératives à la une</h2>
+            <a class="section-link" routerLink="/cooperatives">Voir tout →</a>
+        </div>
+        <div class="coop-grid">
+            @for (c of featuredCoops; track c.name) {
+            <div class="coop-card">
+                <div class="coop-head">
+                    <div class="coop-av" [style.background]="c.color">{{ c.initials }}</div>
+                    <div>
+                        <div class="coop-name">{{ c.name }}</div>
+                        <div class="coop-region">{{ c.region }}</div>
+                    </div>
+                    @if (c.verified) {
+                    <div class="verified-coop-chip" style="margin-left:auto">
+                        <div style="width:5px;height:5px;border-radius:50%;background:#5C6B2E"></div>
+                        Vérifié
+                    </div>
+                    }
+                </div>
+                <div class="coop-stats">
+                    <div class="cs">
+                        <div class="cs-val">{{ c.members }}</div>
+                        <div class="cs-label">Membres</div>
+                    </div>
+                    <div class="cs">
+                        <div class="cs-val">{{ c.products }}</div>
+                        <div class="cs-label">Produits</div>
+                    </div>
+                    <div class="cs">
+                        <div class="cs-val score-val">{{ c.score }}</div>
+                        <div class="cs-label">CoopScore</div>
+                    </div>
+                </div>
+                <div class="score-bar">
+                    <div class="score-fill" [style.width.%]="c.score"></div>
+                </div>
+                <div class="coop-tags">
+                    @for (tag of c.tags; track tag) {
+                    <span class="coop-tag">{{ tag }}</span>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- ── Impact section ── -->
+    <section class="impact-section">
+        <div class="impact-left">
+            <div class="impact-eyebrow">Impact réel</div>
+            <h2 class="impact-title">Chaque achat soutient<br>une famille marocaine</h2>
+            <p class="impact-sub">
+                CoopMarket reverse 0% de commission aux coopératives. Notre modèle repose sur un abonnement
+                acheteurs et des outils premium, pas sur les marges des producteurs.
+            </p>
+            <div class="impact-metrics">
+                @for (m of impactMetrics; track m.label) {
+                <div class="impact-metric">
+                    <div class="impact-val">{{ m.value }}</div>
+                    <div class="impact-label">{{ m.label }}</div>
+                </div>
+                }
+            </div>
+        </div>
+        <div class="impact-right">
+            <div class="impact-card" *ngFor="let story of impactStories; let i = index"
+                [style.z-index]="impactStories.length - i">
+                <div class="impact-story-header">
+                    <div class="impact-av" [style.background]="story.color">{{ story.initials }}</div>
+                    <div>
+                        <div class="impact-av-name">{{ story.name }}</div>
+                        <div class="impact-av-role">{{ story.role }}</div>
+                    </div>
+                </div>
+                <p class="impact-quote">« {{ story.quote }} »</p>
+                <div class="impact-region">📍 {{ story.region }}</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Dual CTA strip ── -->
+    <div class="cta-strip">
+        <div class="cta-left">
+            <h2 class="cta-title">Prêt à rejoindre CoopMarket ?</h2>
+            <p class="cta-sub">
+                Inscription gratuite, accompagnement inclus. Lancez-vous en 5 minutes.
+            </p>
+        </div>
+        <div class="cta-actions">
+            <div class="cta-block">
+                <div class="cta-block-label">🛒 Acheteurs</div>
+                <a class="btn-primary" routerLink="/products">Explorer le marketplace</a>
+            </div>
+            <div class="cta-divider"></div>
+            <div class="cta-block">
+                <div class="cta-block-label">🌿 Coopératives</div>
+                <a class="btn-ghost" routerLink="/register">Inscrire ma coopérative</a>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,36 @@
+<div class="product-card" [routerLink]="['/products', product?.id]">
+
+    <!-- Image area -->
+    <div class="card-image" [ngClass]="getImageClass()">
+        <span class="card-emoji">{{ getCategoryEmoji() }}</span>
+
+        @if (product?.cooperative?.verified) {
+        <div class="verified-badge">
+            <div class="verified-dot"></div>
+            <span class="verified-text">Vérifié</span>
+        </div>
+        }
+    </div>
+
+    <!-- Body -->
+    <div class="card-body">
+        <span class="card-category">{{ getCategoryLabel() }}</span>
+        <p class="card-name">{{ product?.name }}</p>
+        <p class="card-coop">
+            <span class="coop-dot"></span>
+            {{ product?.cooperative?.name }}
+        </p>
+
+        <!-- Footer -->
+        <div class="card-footer">
+            <div class="card-price">
+                <span class="price-amount">{{ product?.pricePerUnit | number:'1.2-2' }}</span>
+                <span class="price-unit">MAD / {{ product?.unit }}</span>
+            </div>
+            <span class="card-stock" [class.stock-low]="isLowStock()" [class.stock-ok]="!isLowStock()">
+                {{ product?.stockQty }} {{ product?.unit }}
+            </span>
+        </div>
+    </div>
+
+</div>

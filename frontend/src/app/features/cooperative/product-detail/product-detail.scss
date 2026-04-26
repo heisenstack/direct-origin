@@ -1,0 +1,765 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+// ── Design tokens ──────────────────────────────────────────────────────────────
+$cream: #FBF7F2;
+$parchment: #F0E8DC;
+$border: #E8DCC8;
+$border-soft: #F0E8DC;
+$terracotta: #C4603A;
+$terracotta-hover: #E8845E;
+$terracotta-dark: #9E4729;
+$terracotta-light: #FDF1EC;
+$espresso: #2C1A0E;
+$walnut: #6B4F3A;
+$sand: #A08060;
+$olive: #5C6B2E;
+$olive-light: #F2F5E8;
+$honey-amber: #D4902A;
+
+$ff-display: 'Playfair Display', serif;
+$ff-body: 'Plus Jakarta Sans', sans-serif;
+
+// ── Page ───────────────────────────────────────────────────────────────────────
+.page {
+    background: $cream;
+    font-family: $ff-body;
+    min-height: 100vh;
+}
+
+// ── Breadcrumb ─────────────────────────────────────────────────────────────────
+.breadcrumb {
+    padding: 0.875rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: $sand;
+    border-bottom: 0.5px solid $border;
+    background: $cream;
+
+    a {
+        color: $sand;
+        text-decoration: none;
+        transition: color 0.15s;
+
+        &:hover {
+            color: $terracotta;
+        }
+    }
+}
+
+.bc-sep {
+    color: #C8B89A;
+}
+
+.bc-current {
+    color: $walnut;
+    font-weight: 500;
+}
+
+// ── Layout ─────────────────────────────────────────────────────────────────────
+.main {
+    display: flex;
+    align-items: flex-start;
+}
+
+.left-col {
+    flex: 1;
+    padding: 2rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.right-panel {
+    width: 300px;
+    flex-shrink: 0;
+    padding: 2rem 1.5rem 2rem 0;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+// ── Hero ───────────────────────────────────────────────────────────────────────
+.product-hero {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.product-image-box {
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    border: 0.5px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    // Category-specific gradient backgrounds (matches card)
+    &.img-argan {
+        background: linear-gradient(145deg, #FDF1EC, #F7E0D2);
+    }
+
+    &.img-safran {
+        background: linear-gradient(145deg, #FEF6E4, #FBE8B0);
+    }
+
+    &.img-olive {
+        background: linear-gradient(145deg, #F2F5E8, #E2EBC8);
+    }
+
+    &.img-miel {
+        background: linear-gradient(145deg, #FFF8E8, #FDEEC0);
+    }
+
+    &.img-artisan {
+        background: linear-gradient(145deg, #F5F0FA, #E8DFF5);
+    }
+}
+
+.product-emoji {
+    font-size: 80px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+// ── Verified badge ─────────────────────────────────────────────────────────────
+.v-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: $olive-light;
+    border: 0.5px solid $olive;
+    border-radius: 20px;
+    padding: 3px 9px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.v-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $olive;
+    flex-shrink: 0;
+}
+
+.v-text {
+    font-size: 10px;
+    font-weight: 600;
+    color: #3B5010;
+    letter-spacing: 0.04em;
+}
+
+// ── Product meta ───────────────────────────────────────────────────────────────
+.product-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.meta-category {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: $sand;
+}
+
+.meta-name {
+    font-family: $ff-display;
+    font-size: 28px;
+    font-weight: 600;
+    color: $espresso;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.meta-coop {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.coop-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: $terracotta;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: $cream;
+    flex-shrink: 0;
+}
+
+.coop-name {
+    font-size: 13px;
+    color: $walnut;
+    font-weight: 500;
+    margin: 0;
+}
+
+.coop-region {
+    font-size: 12px;
+    color: $sand;
+    margin: 1px 0 0;
+}
+
+// ── Tags ───────────────────────────────────────────────────────────────────────
+.meta-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 0.5px solid $border;
+    color: $walnut;
+    background: #fff;
+}
+
+.tag-cert {
+    border-color: $olive;
+    color: #3B5010;
+    background: $olive-light;
+}
+
+// ── Price row ──────────────────────────────────────────────────────────────────
+.meta-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.price-big {
+    font-size: 30px;
+    font-weight: 700;
+    color: $terracotta;
+}
+
+.price-unit {
+    font-size: 14px;
+    color: $sand;
+    font-weight: 500;
+}
+
+.stock-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: $olive-light;
+    color: #3B5010;
+    margin-left: 6px;
+    align-self: center;
+}
+
+.stock-pill-low {
+    background: #FFF8E8;
+    color: #854F0B;
+}
+
+.meta-desc {
+    font-size: 13px;
+    color: $walnut;
+    line-height: 1.75;
+    margin: 0;
+}
+
+// ── AI sheet ───────────────────────────────────────────────────────────────────
+.ai-section {
+    background: #fff;
+    border: 0.5px solid $border;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.ai-header {
+    padding: 1rem 1.25rem 0;
+    border-bottom: 0.5px solid $border;
+}
+
+.ai-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.ai-icon {
+    width: 24px;
+    height: 24px;
+    background: $terracotta-light;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ai-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: $terracotta;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+// Tabs
+.tab-row {
+    display: flex;
+}
+
+.tab {
+    font-size: 13px;
+    font-weight: 500;
+    color: $sand;
+    padding: 8px 18px;
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font-family: $ff-body;
+    transition: color 0.15s, border-color 0.15s;
+
+    &.active {
+        color: $espresso;
+        border-bottom-color: $terracotta;
+    }
+
+    &:hover:not(.active) {
+        color: $walnut;
+    }
+}
+
+.ai-body {
+    padding: 1.25rem;
+}
+
+.ai-content {
+    p {
+        font-size: 13px;
+        color: $walnut;
+        line-height: 1.75;
+        margin-bottom: 0.75rem;
+    }
+
+    strong {
+        color: $espresso;
+        font-weight: 600;
+    }
+
+    h3 {
+        font-family: $ff-display;
+        font-size: 15px;
+        color: $espresso;
+        margin: 1rem 0 0.4rem;
+    }
+}
+
+.ai-generate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $terracotta;
+    background: $terracotta-light;
+    border: 0.5px solid $terracotta;
+    border-radius: 7px;
+    padding: 6px 13px;
+    cursor: pointer;
+    font-family: $ff-body;
+    transition: background 0.15s;
+    margin-bottom: 1rem;
+
+    &:hover {
+        background: #FCEAE3;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+// Data table
+.data-table {
+    width: 100%;
+    font-size: 13px;
+    border-collapse: collapse;
+
+    tr {
+        border-bottom: 0.5px solid $border-soft;
+    }
+
+    tr:last-child {
+        border-bottom: none;
+    }
+
+    td {
+        padding: 8px 4px;
+        color: $walnut;
+    }
+}
+
+.dt-key {
+    color: $sand;
+    font-weight: 500;
+    width: 150px;
+}
+
+// ── RFQ card ───────────────────────────────────────────────────────────────────
+.rfq-card {
+    background: #fff;
+    border: 0.5px solid $border;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.rfq-card-header {
+    background: $espresso;
+    padding: 1rem 1.25rem;
+}
+
+.rfq-card-title {
+    font-family: $ff-display;
+    font-size: 16px;
+    color: $cream;
+    font-weight: 600;
+    margin: 0 0 2px;
+}
+
+.rfq-card-sub {
+    font-size: 11.5px;
+    color: rgba(251, 247, 242, 0.5);
+}
+
+.rfq-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: $sand;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 5px;
+}
+
+.field-input {
+    width: 100%;
+    border: 0.5px solid $border;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: $espresso;
+    font-family: $ff-body;
+    background: $cream;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:focus {
+        border-color: $terracotta;
+        background: #fff;
+    }
+}
+
+textarea.field-input {
+    resize: none;
+    line-height: 1.5;
+}
+
+.qty-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border: 0.5px solid $border;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 18px;
+    color: $walnut;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: $ff-body;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover {
+        border-color: $terracotta;
+        color: $terracotta;
+    }
+}
+
+.qty-input {
+    text-align: center;
+    font-weight: 600;
+}
+
+// AI price box
+.ai-price-box {
+    background: $terracotta-light;
+    border: 0.5px solid rgba(196, 96, 58, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+.ai-price-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: $terracotta;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ai-price-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: $terracotta;
+}
+
+.ai-price-unit {
+    font-size: 12px;
+    color: $sand;
+    font-weight: 500;
+}
+
+.ai-price-note {
+    font-size: 11px;
+    color: $sand;
+    margin-top: 3px;
+}
+
+// Loading dots
+.price-loading {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.loading-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $terracotta;
+    opacity: 0.4;
+    animation: pulse 1.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Submit button
+.rfq-submit {
+    width: 100%;
+    padding: 11px;
+    background: $terracotta;
+    color: $cream;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: $ff-body;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover {
+        background: $terracotta-hover;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.rfq-success {
+    background: $olive-light;
+    border: 0.5px solid $olive;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #3B5010;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.rfq-note {
+    font-size: 11px;
+    color: $sand;
+    text-align: center;
+    line-height: 1.5;
+}
+
+// ── Coop card ──────────────────────────────────────────────────────────────────
+.coop-card {
+    background: #fff;
+    border: 0.5px solid $border;
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.coop-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid $border-soft;
+}
+
+.coop-logo-lg {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: $terracotta;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: $cream;
+    flex-shrink: 0;
+}
+
+.coop-card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: $espresso;
+    margin: 0;
+}
+
+.coop-card-region {
+    font-size: 12px;
+    color: $sand;
+    margin: 2px 0 0;
+}
+
+.coop-stat-row {
+    display: flex;
+    gap: 8px;
+}
+
+.coop-stat {
+    flex: 1;
+    background: $cream;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.coop-stat-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: $espresso;
+    margin: 0;
+}
+
+.coop-stat-label {
+    font-size: 10px;
+    color: $sand;
+    font-weight: 500;
+    margin: 2px 0 0;
+}
+
+.score-val {
+    color: $honey-amber;
+}
+
+.score-bar {
+    height: 4px;
+    background: $border;
+    border-radius: 2px;
+    margin-top: 12px;
+}
+
+.score-fill {
+    height: 100%;
+    background: $honey-amber;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+.coop-link {
+    display: block;
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: $terracotta;
+    text-decoration: none;
+    text-align: center;
+    padding: 8px;
+    border: 0.5px solid $border;
+    border-radius: 8px;
+    background: $cream;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:hover {
+        border-color: $terracotta;
+        background: $terracotta-light;
+    }
+}

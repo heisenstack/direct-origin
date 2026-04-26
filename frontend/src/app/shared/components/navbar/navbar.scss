@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+// ── Tokens ─────────────────────────────────────────────────────────
+$bg: #2C1A0E;
+$bg-hover: rgba(255, 255, 255, 0.07);
+$bg-active: rgba(255, 255, 255, 0.11);
+$terracotta: #C4603A;
+$terracotta-h: #D4724D;
+$gold: #D4902A;
+$olive: #5C6B2E;
+$cream: #FBF7F2;
+$cream-60: rgba(251, 247, 242, 0.60);
+$cream-85: rgba(251, 247, 242, 0.85);
+$sep: rgba(255, 255, 255, 0.08);
+
+// ── Navbar shell ───────────────────────────────────────────────────
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $bg;
+    padding: 0 28px;
+    height: 58px;
+    border-bottom: 1px solid $sep;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 8px;
+}
+
+// ── Brand ─────────────────────────────────────────────────────────
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+
+    &:hover {
+        opacity: 0.85;
+    }
+}
+
+.navbar-logo {
+    width: 30px;
+    height: 30px;
+    background: $terracotta;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.navbar-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: $cream;
+    letter-spacing: -0.01em;
+
+    span {
+        color: $terracotta;
+    }
+}
+
+// ── Links ─────────────────────────────────────────────────────────
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    margin-left: 24px;
+    overflow: hidden;
+}
+
+.nav-sep {
+    width: 1px;
+    height: 18px;
+    background: $sep;
+    margin: 0 6px;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $cream-60;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+
+    &:hover {
+        color: $cream;
+        background: $bg-hover;
+    }
+
+    &.active {
+        color: $cream;
+        background: $bg-active;
+    }
+}
+
+.nav-icon {
+    opacity: 0.7;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+
+    .nav-link:hover &,
+    .nav-link.active & {
+        opacity: 1;
+    }
+}
+
+// AI link gets a subtle gold tint when active
+.nav-link-ai {
+
+    &:hover,
+    &.active {
+        color: #F5C97A;
+        background: rgba(212, 144, 42, 0.12);
+
+        .nav-icon {
+            opacity: 1;
+        }
+    }
+}
+
+// Badge on Demandes link
+.nav-link-badge {
+    padding-right: 8px;
+}
+
+.nav-badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: $terracotta;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+// ── Actions ───────────────────────────────────────────────────────
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-create {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $cream;
+    background: $terracotta;
+    text-decoration: none;
+    padding: 6px 13px;
+    border-radius: 6px;
+    transition: background 0.15s;
+    white-space: nowrap;
+
+    &:hover {
+        background: $terracotta-h;
+    }
+}
+
+.btn-ghost {
+    font-size: 13px;
+    font-weight: 500;
+    color: $cream-60;
+    text-decoration: none;
+    padding: 6px 13px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+
+    &:hover {
+        color: $cream;
+        background: $bg-hover;
+    }
+}
+
+.btn-primary {
+    font-size: 13px;
+    font-weight: 600;
+    color: $cream;
+    background: $terracotta;
+    text-decoration: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    transition: background 0.15s;
+
+    &:hover {
+        background: $terracotta-h;
+    }
+}
+
+// ── User menu ─────────────────────────────────────────────────────
+.user-menu-wrap {
+    position: relative;
+}
+
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: $bg-hover;
+    border: 1px solid $sep;
+    border-radius: 8px;
+    padding: 4px 10px 4px 5px;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background 0.15s, border-color 0.15s;
+
+    &:hover,
+    &.open {
+        background: $bg-active;
+        border-color: rgba(255, 255, 255, 0.14);
+    }
+}
+
+.user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: $cream;
+    flex-shrink: 0;
+
+    &.avatar-coop {
+        background: $terracotta;
+    }
+
+    &.avatar-buyer {
+        background: $olive;
+    }
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: $cream-85;
+}
+
+.role-chip {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+
+    &.chip-coop {
+        background: rgba($olive, 0.35);
+        color: #BFCE8A;
+    }
+
+    &.chip-buyer {
+        background: rgba($terracotta, 0.30);
+        color: #F5B89A;
+    }
+}
+
+.pill-chevron {
+    color: $cream-60;
+    transition: transform 0.2s;
+
+    &.rotated {
+        transform: rotate(180deg);
+    }
+}
+
+// ── Dropdown ──────────────────────────────────────────────────────
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    background: #3A2214;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    animation: dropIn 0.15s ease;
+    z-index: 200;
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 12px;
+}
+
+.dh-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: $cream;
+    flex-shrink: 0;
+
+    &.avatar-coop {
+        background: $terracotta;
+    }
+
+    &.avatar-buyer {
+        background: $olive;
+    }
+}
+
+.dh-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: $cream;
+    margin: 0 0 2px;
+}
+
+.dh-role {
+    font-size: 11px;
+    color: $cream-60;
+    margin: 0;
+}
+
+.dropdown-sep {
+    height: 1px;
+    background: $sep;
+    margin: 2px 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $cream-60;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: color 0.12s, background 0.12s;
+    text-align: left;
+    box-sizing: border-box;
+
+    svg {
+        flex-shrink: 0;
+        opacity: 0.6;
+        transition: opacity 0.12s;
+    }
+
+    &:hover {
+        color: $cream;
+        background: $bg-hover;
+
+        svg {
+            opacity: 1;
+        }
+    }
+}
+
+.dropdown-logout {
+    color: rgba(245, 130, 100, 0.75);
+
+    &:hover {
+        color: #F58264;
+        background: rgba($terracotta, 0.15);
+    }
+}

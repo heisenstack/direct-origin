@@ -1,0 +1,128 @@
+<div class="page">
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <div class="page-header">
+        <div class="header-top">
+            <div>
+                <p class="marketplace-label">Coopératives du Maroc</p>
+                <h1 class="header-title">Marketplace</h1>
+                <p class="header-count">{{ totalResults }} produits · 43 coopératives vérifiées</p>
+            </div>
+
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="6.5" cy="6.5" r="4.5" />
+                    <path d="M10.5 10.5L14 14" stroke-linecap="round" />
+                </svg>
+                <input class="search-input" type="text" placeholder="Rechercher un produit…" [(ngModel)]="searchQuery"
+                    (input)="onSearch()" />
+            </div>
+        </div>
+
+        <!-- Category chips -->
+        <div class="filter-bar">
+            <span class="filter-label">Catégorie</span>
+
+            @for (cat of categories; track cat.key) {
+            <button class="filter-chip" [class.active]="selectedCategory === cat.key" (click)="selectCategory(cat.key)">
+                {{ cat.emoji ? cat.emoji + ' ' : '' }}{{ cat.label }}
+            </button>
+            }
+
+            <div class="divider-v"></div>
+
+            <!-- Verified toggle -->
+            <div class="verified-chip" (click)="toggleVerified()">
+                <div class="vtoggle" [class.on]="verifiedOnly"></div>
+                <span class="vtoggle-label">Vérifié seulement</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Body ───────────────────────────────────────────────────────────── -->
+    <div class="body">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-section">
+                <p class="sidebar-title">Région</p>
+
+                <div class="region-item" [class.active]="selectedRegion === ''" (click)="selectRegion('')">
+                    <div class="region-dot"></div>
+                    <span class="region-label">Toutes les régions</span>
+                </div>
+
+                @for (region of regions; track region) {
+                <div class="region-item" [class.active]="selectedRegion === region" (click)="selectRegion(region)">
+                    <div class="region-dot"></div>
+                    <span class="region-label">{{ region }}</span>
+                </div>
+                }
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-title">Catégorie</p>
+
+                @for (cat of categories.slice(1); track cat.key) {
+                <div class="sidebar-option" [class.active]="selectedCategory === cat.key"
+                    (click)="selectCategory(cat.key)">
+                    <span class="opt-emoji">{{ cat.emoji }}</span>
+                    <span class="opt-label">{{ cat.label }}</span>
+                </div>
+                }
+            </div>
+
+        </aside>
+
+        <!-- Grid -->
+        <main class="grid-area">
+
+            <div class="grid-toolbar">
+                <p class="results-text">
+                    <strong>{{ totalResults }}</strong> produit{{ totalResults !== 1 ? 's' : '' }}
+                    @if (selectedCategory !== 'TOUT') {
+                    <span> — {{ selectedCategory | titlecase }}</span>
+                    }
+                </p>
+                <select class="sort-select" [(ngModel)]="sortBy" (change)="onSortChange()">
+                    <option value="relevance">Trier : Pertinence</option>
+                    <option value="price_asc">Prix croissant</option>
+                    <option value="price_desc">Prix décroissant</option>
+                    <option value="newest">Plus récents</option>
+                </select>
+            </div>
+
+            <!-- Products -->
+            @if (products.length > 0) {
+            <div class="products-grid">
+                @for (product of products; track product.id) {
+                <app-product-card [product]="product" />
+                }
+            </div>
+            } @else {
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <p class="empty-title">Aucun produit trouvé</p>
+                <p class="empty-sub">Essayez d'autres filtres ou termes de recherche</p>
+            </div>
+            }
+
+            <!-- Pagination -->
+            @if (totalPages > 1) {
+            <div class="pagination">
+                <button class="page-btn arrow" (click)="goToPage(currentPage - 1)"
+                    [disabled]="currentPage === 1">‹</button>
+
+                @for (p of pageNumbers; track p) {
+                <button class="page-btn" [class.active]="currentPage === p" (click)="goToPage(p)">{{ p }}</button>
+                }
+
+                <button class="page-btn arrow" (click)="goToPage(currentPage + 1)"
+                    [disabled]="currentPage === totalPages">›</button>
+            </div>
+            }
+
+        </main>
+    </div>
+</div>

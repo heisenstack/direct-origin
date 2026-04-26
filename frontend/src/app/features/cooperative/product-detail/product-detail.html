@@ -1,0 +1,250 @@
+<div class="page">
+
+    <!-- ── Breadcrumb ────────────────────────────────────────────────────────── -->
+    <nav class="breadcrumb">
+        <a routerLink="/products">Marketplace</a>
+        <span class="bc-sep">›</span>
+        <a [routerLink]="['/products']" [queryParams]="{ category: product?.category }">
+            {{ product?.category | titlecase }}
+        </a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">{{ product?.name }}</span>
+    </nav>
+
+    <div class="main">
+
+        <!-- ── Left column ──────────────────────────────────────────────────────── -->
+        <div class="left-col">
+
+            <!-- Hero -->
+            <div class="product-hero">
+
+                <div class="product-image-box" [ngClass]="getImageClass()">
+                    <span class="product-emoji">{{ getCategoryEmoji() }}</span>
+                    @if (product?.cooperative?.verified) {
+                    <div class="v-badge">
+                        <div class="v-dot"></div>
+                        <span class="v-text">Vérifié</span>
+                    </div>
+                    }
+                </div>
+
+                <div class="product-meta">
+                    <span class="meta-category">{{ product?.category | titlecase }}</span>
+                    <h1 class="meta-name">{{ product?.name }}</h1>
+
+                    <div class="meta-coop">
+                        <div class="coop-logo">{{ getCoopInitials() }}</div>
+                        <div>
+                            <p class="coop-name">{{ product?.cooperative?.name }}</p>
+                            <p class="coop-region">{{ product?.cooperative?.region }}</p>
+                        </div>
+                    </div>
+
+                    <div class="meta-tags">
+                        @for (cert of product?.cooperative?.certifications; track cert) {
+                        <span class="tag tag-cert">{{ cert }}</span>
+                        }
+                    </div>
+
+                    <div class="meta-price-row">
+                        <span class="price-big">{{ product?.pricePerUnit | number:'1.2-2' }}</span>
+                        <span class="price-unit">MAD / {{ product?.unit }}</span>
+                        <span class="stock-pill" [class.stock-pill-low]="isLowStock()">
+                            {{ product?.stockQty }} {{ product?.unit }} disponibles
+                        </span>
+                    </div>
+
+                    <p class="meta-desc">{{ product?.description }}</p>
+                </div>
+
+            </div>
+
+            <!-- AI Product Sheet -->
+            <div class="ai-section">
+                <div class="ai-header">
+                    <div class="ai-title-row">
+                        <div class="ai-icon">
+                            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                <path d="M6.5 1L8 5H12L8.5 7.5L10 11.5L6.5 9L3 11.5L4.5 7.5L1 5H5L6.5 1Z"
+                                    fill="#C4603A" />
+                            </svg>
+                        </div>
+                        <span class="ai-label">Fiche produit IA</span>
+                    </div>
+
+                    <div class="tab-row">
+                        <button class="tab" [class.active]="activeTab === 'fr'" (click)="setTab('fr')">Français</button>
+                        <button class="tab" [class.active]="activeTab === 'en'" (click)="setTab('en')">English</button>
+                        <button class="tab" [class.active]="activeTab === 'data'" (click)="setTab('data')">Données
+                            produit</button>
+                    </div>
+                </div>
+
+                <div class="ai-body">
+                    <button class="ai-generate-btn" (click)="generateSheet()" [disabled]="isGeneratingSheet">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M6 1L7.5 4.5H11L8 6.5L9.5 10L6 8L2.5 10L4 6.5L1 4.5H4.5L6 1Z" fill="#C4603A" />
+                        </svg>
+                        {{ isGeneratingSheet ? 'Génération…' : 'Régénérer avec l\'IA' }}
+                    </button>
+
+                    @if (activeTab === 'fr') {
+                    <div class="ai-content" [innerHTML]="sheetFr || emptyFr"></div>
+                    }
+                    @if (activeTab === 'en') {
+                    <div class="ai-content" [innerHTML]="sheetEn || emptyEn"></div>
+                    }
+                    @if (activeTab === 'data') {
+                    <table class="data-table">
+                        <tr>
+                            <td class="dt-key">Catégorie</td>
+                            <td>{{ product?.category }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Prix unitaire</td>
+                            <td>{{ product?.pricePerUnit }} MAD / {{ product?.unit }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Stock disponible</td>
+                            <td>{{ product?.stockQty }} {{ product?.unit }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Coopérative</td>
+                            <td>{{ product?.cooperative?.name }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Région</td>
+                            <td>{{ product?.cooperative?.region }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Certifications</td>
+                            <td>{{ product?.cooperative?.certifications?.join(', ') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Récolte</td>
+                            <td>{{ product?.harvest ?? '—' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="dt-key">Conditionnement</td>
+                            <td>{{ product?.packaging ?? '—' }}</td>
+                        </tr>
+                    </table>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── Right panel ───────────────────────────────────────────────────────── -->
+        <aside class="right-panel">
+
+            <!-- RFQ card -->
+            <div class="rfq-card">
+                <div class="rfq-card-header">
+                    <p class="rfq-card-title">Demander un devis</p>
+                    <p class="rfq-card-sub">Réponse sous 48h garantie</p>
+                </div>
+
+                <div class="rfq-body">
+
+                    <div>
+                        <p class="field-label">Quantité ({{ product?.unit }})</p>
+                        <div class="qty-row">
+                            <button class="qty-btn" (click)="decrementQty()">−</button>
+                            <input class="field-input qty-input" type="number" [(ngModel)]="rfqQty"
+                                (change)="fetchAiPrice()" />
+                            <button class="qty-btn" (click)="incrementQty()">+</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="field-label">Date de livraison souhaitée</p>
+                        <input class="field-input" type="date" [(ngModel)]="rfqDate" />
+                    </div>
+
+                    <div>
+                        <p class="field-label">Message (optionnel)</p>
+                        <textarea class="field-input" rows="3" [(ngModel)]="rfqMessage"
+                            placeholder="Ex : commande mensuelle, conditionnement préféré…"></textarea>
+                    </div>
+
+                    <!-- AI price suggestion -->
+                    @if (aiSuggestedPrice) {
+                    <div class="ai-price-box">
+                        <div class="ai-price-label">
+                            <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 1L7.5 4.5H11L8 6.5L9.5 10L6 8L2.5 10L4 6.5L1 4.5H4.5L6 1Z" fill="#C4603A" />
+                            </svg>
+                            Prix suggéré par l'IA
+                        </div>
+                        <div>
+                            <span class="ai-price-value">{{ aiSuggestedPrice | number:'1.2-2' }}</span>
+                            <span class="ai-price-unit"> MAD / {{ product?.unit }}</span>
+                        </div>
+                        <p class="ai-price-note">
+                            Basé sur {{ rfqQty }} {{ product?.unit }} · historique marché · saisonnalité
+                        </p>
+                    </div>
+                    }
+
+                    @if (isLoadingPrice) {
+                    <div class="price-loading">
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                    </div>
+                    }
+
+                    <button class="rfq-submit" (click)="submitRfq()" [disabled]="isSubmittingRfq">
+                        {{ isSubmittingRfq ? 'Envoi en cours…' : 'Envoyer la demande de devis' }}
+                    </button>
+
+                    @if (rfqSuccess) {
+                    <div class="rfq-success">
+                        ✓ Demande envoyée — la coopérative vous répondra sous 48h.
+                    </div>
+                    }
+
+                    <p class="rfq-note">Aucun paiement requis. La coopérative confirme sous 48h.</p>
+                </div>
+            </div>
+
+            <!-- Coop summary card -->
+            <div class="coop-card">
+                <div class="coop-card-header">
+                    <div class="coop-logo-lg">{{ getCoopInitials() }}</div>
+                    <div>
+                        <p class="coop-card-name">{{ product?.cooperative?.name }}</p>
+                        <p class="coop-card-region">{{ product?.cooperative?.region }}</p>
+                    </div>
+                </div>
+
+                <div class="coop-stat-row">
+                    <div class="coop-stat">
+                        <p class="coop-stat-val">{{ cooperative?.memberCount ?? '—' }}</p>
+                        <p class="coop-stat-label">Membres</p>
+                    </div>
+                    <div class="coop-stat">
+                        <p class="coop-stat-val">{{ cooperative?.productCount ?? '—' }}</p>
+                        <p class="coop-stat-label">Produits</p>
+                    </div>
+                    <div class="coop-stat">
+                        <p class="coop-stat-val score-val">{{ cooperative?.coopScore ?? '—' }}</p>
+                        <p class="coop-stat-label">CoopScore</p>
+                    </div>
+                </div>
+
+                <div class="score-bar">
+                    <div class="score-fill" [style.width.%]="cooperative?.coopScore ?? 0"></div>
+                </div>
+
+                <a class="coop-link" [routerLink]="['/cooperatives', cooperative?.id]">
+                    Voir la coopérative →
+                </a>
+            </div>
+
+        </aside>
+    </div>
+
+</div>

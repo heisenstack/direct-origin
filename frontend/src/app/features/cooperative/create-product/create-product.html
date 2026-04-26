@@ -1,0 +1,479 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="create-header">
+    <nav class="breadcrumb">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <span class="bc-sep">›</span>
+      <a routerLink="/dashboard/products">Mes produits</a>
+      <span class="bc-sep">›</span>
+      <span class="bc-current">Nouveau produit</span>
+    </nav>
+    <div class="header-row">
+      <div>
+        <h1 class="page-title">Référencer un nouveau produit</h1>
+        <p class="page-sub">Votre fiche sera visible sur la marketplace après validation.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" (click)="saveDraft()" [disabled]="isSaving">
+          {{ isSaving ? 'Sauvegarde…' : 'Enregistrer le brouillon' }}
+        </button>
+        <button class="btn-primary" (click)="submitListing()" [disabled]="isSubmitting || !form.valid">
+          {{ isSubmitting ? 'Publication…' : 'Publier le produit' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar">
+    <div class="progress-step" [class.active]="currentStep >= 1" [class.done]="currentStep > 1" (click)="goToStep(1)">
+      <div class="step-dot">
+        @if (currentStep > 1) { <span class="step-check">✓</span> }
+        @else { <span>1</span> }
+      </div>
+      <span class="step-label">Identité</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep > 1"></div>
+    <div class="progress-step" [class.active]="currentStep >= 2" [class.done]="currentStep > 2" (click)="goToStep(2)">
+      <div class="step-dot">
+        @if (currentStep > 2) { <span class="step-check">✓</span> }
+        @else { <span>2</span> }
+      </div>
+      <span class="step-label">Prix & stock</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep > 2"></div>
+    <div class="progress-step" [class.active]="currentStep >= 3" [class.done]="currentStep > 3" (click)="goToStep(3)">
+      <div class="step-dot">
+        @if (currentStep > 3) { <span class="step-check">✓</span> }
+        @else { <span>3</span> }
+      </div>
+      <span class="step-label">Description</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep > 3"></div>
+    <div class="progress-step" [class.active]="currentStep >= 4" (click)="goToStep(4)">
+      <div class="step-dot"><span>4</span></div>
+      <span class="step-label">Aperçu</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="create-body">
+    <form [formGroup]="form" class="form-main">
+
+      <!-- ── STEP 1 : Identity ── -->
+      @if (currentStep === 1) {
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">🏷️</div>
+          <div>
+            <h2 class="section-title">Identité du produit</h2>
+            <p class="section-desc">Nom, catégorie et informations principales.</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Nom du produit <span class="req">*</span></label>
+          <input class="field-input" type="text" formControlName="name"
+            placeholder="Ex : Huile d'Argan Bio Premium — Pression à froid" maxlength="80" />
+          <div class="field-hint">{{ form.get('name')?.value?.length ?? 0 }}/80 caractères</div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label">Catégorie <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="field-input" formControlName="category" (change)="onCategoryChange()">
+                <option value="">Sélectionner…</option>
+                @for (cat of categories; track cat.key) {
+                <option [value]="cat.key">{{ cat.emoji }} {{ cat.label }}</option>
+                }
+              </select>
+              <div class="select-arrow">›</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Unité de vente <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="field-input" formControlName="unit">
+                <option value="">Choisir l'unité…</option>
+                @for (u of units; track u.value) {
+                <option [value]="u.value">{{ u.label }}</option>
+                }
+              </select>
+              <div class="select-arrow">›</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category visual preview -->
+        @if (form.get('category')?.value) {
+        <div class="category-preview">
+          <span class="cat-emoji-lg">{{ getCategoryEmoji() }}</span>
+          <div>
+            <p class="cat-prev-label">Catégorie sélectionnée</p>
+            <p class="cat-prev-name">{{ getCategoryLabel() }}</p>
+          </div>
+        </div>
+        }
+
+        <div class="field-group">
+          <label class="field-label">Tags / mots-clés</label>
+          <div class="tag-input-wrap">
+            @for (tag of tags; track tag) {
+            <span class="tag-pill">{{ tag }}<button type="button" (click)="removeTag(tag)">×</button></span>
+            }
+            <input class="tag-input" type="text" [(ngModel)]="tagInput" [ngModelOptions]="{standalone: true}"
+              placeholder="Ajouter un tag…" (keydown.enter)="addTag()" (keydown.comma)="addTag()" />
+          </div>
+          <div class="field-hint">Appuyez sur Entrée ou virgule pour ajouter. Ex : Bio, Pressé à froid, Artisanal</div>
+        </div>
+
+        <div class="step-nav">
+          <span></span>
+          <button type="button" class="btn-next" (click)="nextStep()" [disabled]="!isStep1Valid()">
+            Suivant : Prix & stock →
+          </button>
+        </div>
+      </div>
+      }
+
+      <!-- ── STEP 2 : Price & stock ── -->
+      @if (currentStep === 2) {
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">💰</div>
+          <div>
+            <h2 class="section-title">Prix & disponibilité</h2>
+            <p class="section-desc">Définissez votre tarif et le stock disponible.</p>
+          </div>
+        </div>
+
+        <div class="field-row-3">
+          <div class="field-group">
+            <label class="field-label">Prix unitaire (MAD) <span class="req">*</span></label>
+            <div class="input-affix-wrap">
+              <input class="field-input has-suffix" type="number" formControlName="pricePerUnit"
+                placeholder="0.00" min="0" step="0.01" (input)="onPriceChange()" />
+              <span class="input-suffix">MAD / {{ form.get('unit')?.value || 'unité' }}</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Stock disponible <span class="req">*</span></label>
+            <div class="input-affix-wrap">
+              <input class="field-input has-suffix" type="number" formControlName="stockQty"
+                placeholder="0" min="0" />
+              <span class="input-suffix">{{ form.get('unit')?.value || 'unité' }}</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Commande minimale</label>
+            <div class="input-affix-wrap">
+              <input class="field-input has-suffix" type="number" formControlName="minOrder"
+                placeholder="1" min="1" />
+              <span class="input-suffix">{{ form.get('unit')?.value || 'unité' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price intelligence -->
+        @if (marketPrice) {
+        <div class="market-insight">
+          <div class="market-insight-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1L8.8 5.2H13L9.5 7.8L11 12L7 9.5L3 12L4.5 7.8L1 5.2H5.2L7 1Z" fill="#D4902A" />
+            </svg>
+          </div>
+          <div class="market-insight-body">
+            <p class="mi-title">Prix marché suggéré par l'IA</p>
+            <p class="mi-range">{{ marketPrice.min }} – {{ marketPrice.max }} MAD / {{ form.get('unit')?.value }}</p>
+            <p class="mi-note">Basé sur {{ marketPrice.samples }} transactions récentes dans la catégorie
+              {{ getCategoryLabel() }}</p>
+          </div>
+          <div class="mi-badge" [class.mi-ok]="isPriceInRange()" [class.mi-warn]="!isPriceInRange()">
+            {{ isPriceInRange() ? 'Dans la moyenne' : 'Hors fourchette' }}
+          </div>
+        </div>
+        }
+
+        <div class="divider"></div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label">Délai de traitement</label>
+            <div class="select-wrap">
+              <select class="field-input" formControlName="processingTime">
+                <option value="1-3">1 à 3 jours ouvrés</option>
+                <option value="3-7">3 à 7 jours ouvrés</option>
+                <option value="7-14">1 à 2 semaines</option>
+                <option value="14+">Plus de 2 semaines</option>
+              </select>
+              <div class="select-arrow">›</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Disponibilité saisonnière</label>
+            <div class="select-wrap">
+              <select class="field-input" formControlName="seasonality">
+                <option value="year-round">Disponible toute l'année</option>
+                <option value="spring">Printemps (Mars – Mai)</option>
+                <option value="summer">Été (Juin – Août)</option>
+                <option value="autumn">Automne (Sep – Nov)</option>
+                <option value="winter">Hiver (Déc – Fév)</option>
+                <option value="harvest">Selon la récolte</option>
+              </select>
+              <div class="select-arrow">›</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="field-group">
+          <label class="field-label">Certifications applicables</label>
+          <div class="cert-checkboxes">
+            @for (cert of availableCerts; track cert) {
+            <label class="cert-check-item" [class.checked]="selectedCerts.includes(cert)">
+              <input type="checkbox" [checked]="selectedCerts.includes(cert)" (change)="toggleCert(cert)" />
+              <span class="cert-dot"></span>
+              <span>{{ cert }}</span>
+            </label>
+            }
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-ghost" (click)="prevStep()">← Retour</button>
+          <button type="button" class="btn-next" (click)="nextStep()" [disabled]="!isStep2Valid()">
+            Suivant : Description →
+          </button>
+        </div>
+      </div>
+      }
+
+      <!-- ── STEP 3 : Description ── -->
+      @if (currentStep === 3) {
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">✍️</div>
+          <div>
+            <h2 class="section-title">Description & présentation</h2>
+            <p class="section-desc">Rédigez vous-même ou laissez l'IA générer une fiche commerciale.</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Description courte <span class="req">*</span></label>
+          <textarea class="field-input" rows="4" formControlName="description"
+            placeholder="Décrivez votre produit : origine, méthode de production, utilisation…"
+            maxlength="500"></textarea>
+          <div class="field-hint">{{ form.get('description')?.value?.length ?? 0 }}/500 — Sera affichée dans les résultats de recherche</div>
+        </div>
+
+        <!-- AI generation -->
+        <div class="ai-gen-block">
+          <div class="ai-gen-header">
+            <div class="ai-gen-icon">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1L8.8 5.2H13L9.5 7.8L11 12L7 9.5L3 12L4.5 7.8L1 5.2H5.2L7 1Z" fill="#C4603A" />
+              </svg>
+            </div>
+            <div>
+              <p class="ai-gen-title">Fiche produit IA</p>
+              <p class="ai-gen-sub">Génération automatique en Français et Anglais à partir de vos données.</p>
+            </div>
+            <button type="button" class="btn-ai" (click)="generateAiSheet()"
+              [disabled]="isGeneratingAi || !canGenerateAi()">
+              {{ isGeneratingAi ? 'Génération…' : 'Générer avec l\'IA' }}
+            </button>
+          </div>
+
+          @if (!canGenerateAi() && !isGeneratingAi) {
+          <p class="ai-gen-prereq">Complétez le nom, la catégorie et la description courte pour activer la génération IA.</p>
+          }
+
+          @if (aiSheetFr || aiSheetEn) {
+          <div class="ai-sheet-preview">
+            <div class="ai-tab-row">
+              <button type="button" class="ai-tab" [class.active]="aiPreviewTab === 'fr'"
+                (click)="aiPreviewTab = 'fr'">Français</button>
+              <button type="button" class="ai-tab" [class.active]="aiPreviewTab === 'en'"
+                (click)="aiPreviewTab = 'en'">English</button>
+            </div>
+            <div class="ai-sheet-body">
+              @if (aiPreviewTab === 'fr') {
+              <div [innerHTML]="aiSheetFr"></div>
+              }
+              @if (aiPreviewTab === 'en') {
+              <div [innerHTML]="aiSheetEn"></div>
+              }
+            </div>
+          </div>
+          }
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Conditions particulières <span class="opt">(optionnel)</span></label>
+          <textarea class="field-input" rows="3" formControlName="conditions"
+            placeholder="Ex : conditionné en bidon de 5L minimum, emballage sous vide disponible…"
+            maxlength="300"></textarea>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-ghost" (click)="prevStep()">← Retour</button>
+          <button type="button" class="btn-next" (click)="nextStep()" [disabled]="!isStep3Valid()">
+            Suivant : Aperçu →
+          </button>
+        </div>
+      </div>
+      }
+
+      <!-- ── STEP 4 : Preview ── -->
+      @if (currentStep === 4) {
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">👁️</div>
+          <div>
+            <h2 class="section-title">Aperçu de la fiche</h2>
+            <p class="section-desc">Voici comment votre produit apparaîtra sur la marketplace.</p>
+          </div>
+        </div>
+
+        <!-- Preview card -->
+        <div class="preview-wrapper">
+          <div class="preview-card">
+            <div class="preview-img" [ngClass]="getCategoryBg()">
+              <span class="preview-emoji">{{ getCategoryEmoji() }}</span>
+              @if (selectedCerts.length > 0) {
+              <div class="v-badge">
+                <div class="v-dot"></div>
+                <span class="v-text">Vérifié</span>
+              </div>
+              }
+            </div>
+            <div class="preview-body">
+              <span class="preview-cat">{{ getCategoryLabel() | titlecase }}</span>
+              <p class="preview-name">{{ form.get('name')?.value || 'Nom du produit' }}</p>
+              <div class="preview-foot">
+                <div>
+                  <span class="preview-price">{{ form.get('pricePerUnit')?.value | number:'1.2-2' }}</span>
+                  <span class="preview-unit"> MAD/{{ form.get('unit')?.value }}</span>
+                </div>
+                <span class="preview-stock">{{ form.get('stockQty')?.value }} {{ form.get('unit')?.value }} dispo.</span>
+              </div>
+              <div class="preview-tags">
+                @for (cert of selectedCerts; track cert) {
+                <span class="tag tag-cert">{{ cert }}</span>
+                }
+                @for (tag of tags.slice(0,3); track tag) {
+                <span class="tag">{{ tag }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary table -->
+        <div class="summary-table">
+          <div class="st-row">
+            <span class="st-key">Nom</span>
+            <span class="st-val">{{ form.get('name')?.value }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Catégorie</span>
+            <span class="st-val">{{ getCategoryEmoji() }} {{ getCategoryLabel() }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Prix unitaire</span>
+            <span class="st-val">{{ form.get('pricePerUnit')?.value | number:'1.2-2' }} MAD / {{ form.get('unit')?.value }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Stock</span>
+            <span class="st-val">{{ form.get('stockQty')?.value }} {{ form.get('unit')?.value }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Commande min.</span>
+            <span class="st-val">{{ form.get('minOrder')?.value }} {{ form.get('unit')?.value }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Certifications</span>
+            <span class="st-val">{{ selectedCerts.join(', ') || '—' }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Tags</span>
+            <span class="st-val">{{ tags.join(', ') || '—' }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Disponibilité</span>
+            <span class="st-val">{{ getSeasonalityLabel() }}</span>
+          </div>
+          <div class="st-row">
+            <span class="st-key">Traitement</span>
+            <span class="st-val">{{ getProcessingLabel() }}</span>
+          </div>
+        </div>
+
+        <div class="publish-block">
+          <div class="publish-info">
+            <p class="publish-title">Prêt à publier ?</p>
+            <p class="publish-sub">Votre produit sera visible sur la marketplace après validation par notre équipe (généralement sous 24h).</p>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-ghost" (click)="prevStep()">← Modifier</button>
+            <button type="button" class="btn-primary publish-btn" (click)="submitListing()" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Publication en cours…' : '🚀 Publier le produit' }}
+            </button>
+          </div>
+        </div>
+
+      </div>
+      }
+
+    </form>
+
+    <!-- Side tips -->
+    <aside class="tips-col">
+      <div class="tips-card">
+        <p class="tips-title">💡 Conseils</p>
+        @if (currentStep === 1) {
+        <ul class="tips-list">
+          <li>Un nom précis améliore votre visibilité : incluez la variété, le mode de production ou la région.</li>
+          <li>Les tags aident les acheteurs à trouver votre produit via la recherche.</li>
+          <li>Choisissez l'unité de vente standard de votre filière.</li>
+        </ul>
+        }
+        @if (currentStep === 2) {
+        <ul class="tips-list">
+          <li>Les coopératives avec un prix dans la fourchette marché reçoivent 3× plus de demandes de devis.</li>
+          <li>Indiquez votre stock réel : cela évite les annulations et améliore votre CoopScore.</li>
+          <li>La commande minimale aide les acheteurs à planifier leurs achats.</li>
+        </ul>
+        }
+        @if (currentStep === 3) {
+        <ul class="tips-list">
+          <li>Mentionnez le terroir, le savoir-faire et les usages recommandés.</li>
+          <li>La fiche IA génère automatiquement une version commerciale en FR et EN.</li>
+          <li>Une bonne description augmente vos chances d'export de 40%.</li>
+        </ul>
+        }
+        @if (currentStep === 4) {
+        <ul class="tips-list">
+          <li>Relisez toutes vos informations avant de publier.</li>
+          <li>Vous pourrez modifier la fiche après publication depuis votre tableau de bord.</li>
+          <li>La validation prend généralement moins de 24h.</li>
+        </ul>
+        }
+      </div>
+
+      <!-- Draft status -->
+      <div class="draft-card">
+        <div class="draft-dot" [class.saved]="draftSaved"></div>
+        <span class="draft-text">{{ draftSaved ? 'Brouillon sauvegardé' : 'Non sauvegardé' }}</span>
+        <button type="button" class="draft-btn" (click)="saveDraft()">Sauvegarder</button>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,215 @@
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-pattern"></div>
+    <div class="cover-grad"></div>
+  </div>
+
+  <!-- Profile header -->
+  <div class="profile-header">
+    <div class="avatar-wrap">
+      <div class="avatar">{{ coop.initials }}</div>
+    </div>
+    <div class="header-body">
+      <div class="header-left">
+        <div class="coop-name-row">
+          <h1 class="coop-name">{{ coop.name }}</h1>
+          @if (coop.verified) {
+            <div class="verified-chip"><div class="vc-dot"></div><span class="vc-text">Vérifié</span></div>
+          }
+        </div>
+        <div class="coop-sub">
+          <span>{{ coop.region }}</span>
+          <span class="sub-sep">·</span>
+          <span>Fondée en {{ coop.founded }}</span>
+          <span class="sub-sep">·</span>
+          <span>{{ coop.members }} membres</span>
+        </div>
+        <div class="coop-tags">
+          @for (cert of coop.certTags; track cert) {
+            <span class="tag tag-cert">{{ cert }}</span>
+          }
+          @for (tag of coop.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
+        </div>
+        <p class="coop-desc">{{ coop.description }}</p>
+      </div>
+      <div class="header-right">
+        <button class="contact-btn" (click)="contactCoop()">Contacter la coop.</button>
+        <button class="rfq-btn"     (click)="requestQuote()">Demander un devis</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat bar -->
+  <div class="stat-bar">
+    @for (s of stats; track s.label) {
+      <div class="stat-item">
+        <span class="stat-val" [class.score-color]="s.highlight">{{ s.value }}</span>
+        <span class="stat-label">{{ s.label }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+    <div class="main-col">
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab" [class.active]="activeTab === 'products'" (click)="setTab('products')">Produits</button>
+        <button class="tab" [class.active]="activeTab === 'reviews'"  (click)="setTab('reviews')">Avis ({{ reviews.length }})</button>
+        <button class="tab" [class.active]="activeTab === 'about'"    (click)="setTab('about')">À propos</button>
+      </div>
+
+      <!-- Products tab -->
+      @if (activeTab === 'products') {
+        <div class="sec-head">
+          <h2 class="sec-title">Nos produits</h2>
+          <span class="sec-link">Voir tout →</span>
+        </div>
+        <div class="products-grid">
+          @for (p of products; track p.id) {
+            <div class="pc" [routerLink]="['/products', p.id]">
+              <div class="pc-img" [ngClass]="p.bg">
+                {{ p.emoji }}
+                @if (p.verified) {
+                  <div class="vbadge"><div class="vdot"></div><span class="vtxt">Vérifié</span></div>
+                }
+              </div>
+              <div class="pc-body">
+                <span class="pc-cat">{{ p.category }}</span>
+                <p class="pc-name">{{ p.name }}</p>
+                <div class="pc-foot">
+                  <div><span class="pc-price">{{ p.price }} </span><span class="pc-unit">MAD/{{ p.unit }}</span></div>
+                  <span class="pc-stock" [class.s-ok]="!isLowStock(p.stock)" [class.s-low]="isLowStock(p.stock)">
+                    {{ p.stock }} {{ p.stockUnit }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Reviews tab -->
+      @if (activeTab === 'reviews') {
+        <div class="review-summary">
+          <div class="rs-score">
+            <div class="rs-big">4,8</div>
+            <div class="stars">
+              @for (s of [1,2,3,4,5]; track s) {
+                <span class="star star-full">★</span>
+              }
+            </div>
+            <div class="rs-count">{{ reviews.length }} avis</div>
+          </div>
+          <div class="rs-bars">
+            @for (r of ratingBreakdown; track r.stars) {
+              <div class="bar-row">
+                <span class="bar-label">{{ r.stars }} ★</span>
+                <div class="bar-track"><div class="bar-fill" [style.width.%]="r.pct"></div></div>
+                <span class="bar-count">{{ r.count }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        @for (r of reviews; track r.name) {
+          <div class="review-card">
+            <div class="rc-head">
+              <div class="rc-user">
+                <div class="rc-av" [style.background]="r.color">{{ r.initials }}</div>
+                <div>
+                  <div class="rc-name">{{ r.name }}</div>
+                  <div class="rc-role">{{ r.role }}</div>
+                </div>
+              </div>
+              <span class="rc-date">{{ r.date }}</span>
+            </div>
+            <div class="rc-stars">
+              @for (star of getStarArray(r.rating); track $index) {
+                <span class="star" [class.star-full]="star" [class.star-empty]="!star">★</span>
+              }
+            </div>
+            <p class="rc-text">{{ r.text }}</p>
+            <div class="rc-product">{{ r.product }}</div>
+          </div>
+        }
+      }
+
+    </div>
+
+    <!-- Side col -->
+    <div class="side-col">
+
+      <!-- CoopScore -->
+      <div class="side-card">
+        <div class="side-card-title">CoopScore</div>
+        <div class="score-ring-wrap">
+          <div class="score-ring">
+            <svg width="64" height="64" viewBox="0 0 64 64" style="transform:rotate(-90deg)">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#F0E8DC" stroke-width="6"/>
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#D4902A" stroke-width="6"
+                      stroke-dasharray="163.4"
+                      [attr.stroke-dashoffset]="getScoreDashOffset(coopScore.total)"
+                      stroke-linecap="round"/>
+            </svg>
+            <div class="score-ring-val">{{ coopScore.total }}</div>
+          </div>
+          <div style="font-size:12px;color:#6B4F3A;line-height:1.6">Score calculé sur la qualité, fiabilité, réactivité et impact social.</div>
+        </div>
+        <div class="score-breakdown">
+          @for (item of coopScore.breakdown; track item.label) {
+            <div class="sb-row">
+              <span class="sb-label">{{ item.label }}</span>
+              <div class="sb-bar"><div class="sb-fill" [style.width.%]="item.value" [style.background]="item.color"></div></div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="side-card">
+        <div class="side-card-title">Informations</div>
+        <div class="info-row">
+          <div class="info-icon"><!-- pin svg --></div>
+          <div><div class="info-label">Localisation</div><div class="info-val">{{ coop.region }}</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><!-- mail svg --></div>
+          <div><div class="info-label">Email</div><div class="info-val">{{ coop.email }}</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><!-- phone svg --></div>
+          <div><div class="info-label">Téléphone</div><div class="info-val">{{ coop.phone }}</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><!-- clock svg --></div>
+          <div><div class="info-label">Membre depuis</div><div class="info-val">{{ coop.memberSince }}</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><!-- bolt svg --></div>
+          <div><div class="info-label">Délai de réponse</div><div class="info-val">{{ coop.responseTime }}</div></div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="side-card">
+        <div class="side-card-title">Certifications</div>
+        <div class="cert-list">
+          @for (cert of coop.certifications; track cert.name) {
+            <div class="cert-item">
+              <div class="cert-dot"></div>
+              <span class="cert-name">{{ cert.name }}</span>
+              <span class="cert-year">{{ cert.year }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
