@@ -3,6 +3,7 @@ package ma.coopmarket.domain.product;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import ma.coopmarket.ai.AiService;
 import ma.coopmarket.domain.cooperative.Cooperative;
 import ma.coopmarket.domain.cooperative.CooperativeService;
 import ma.coopmarket.dto.DtoMapper;
@@ -28,6 +29,7 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CooperativeService cooperativeService;
     private final FileStorageService fileStorageService;
+    private final AiService aiService;
 
     /**
      * Browse all active products.
@@ -83,6 +85,8 @@ public class ProductService {
                 .build();
 
         product = productRepository.save(product);
+
+        aiService.generateProductSheet(product.getId());
 
         if (image != null && !image.isEmpty()) {
             log.info("Storing image for product id={}, originalName={}, size={}",
@@ -145,17 +149,4 @@ public class ProductService {
         productRepository.save(product);
     }
 
-    /**
-     * Update AI-generated sheets on a product — called by AiService after
-     * generation.
-     */
-    @Transactional
-    public ProductDto updateAiSheets(Long productId, String sheetFr, String sheetEn) {
-        Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
-        product.setAiSheetFr(sheetFr);
-        product.setAiSheetEn(sheetEn);
-        product = productRepository.save(product);
-        return DtoMapper.toProductDto(product);
-    }
 }

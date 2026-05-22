@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DirectOrigin — Présentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #2C1A0E;
+      --ink2: #4A2E1A;
+      --ink3: #7A5C42;
+      --clay: #D4602A;
+      --clay2: #E8834D;
+      --clay3: #F5C4A0;
+      --linen: #FBF7F2;
+      --sand: #E8DCC8;
+      --sand2: #D4C4A8;
+      --olive: #5C6B2E;
+      --olive2: #8A9E45;
+      --olive-bg: #F2F5E8;
+      --amber: #D4902A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(44, 26, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 96, 42, 0.18);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--linen);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span {
+      color: var(--clay);
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink3);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      border: none;
+      padding: 0;
+    }
+
+    .nav-dot.active {
+      background: var(--clay);
+      transform: scale(1.4);
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(212, 96, 42, 0.15);
+      border: 1px solid rgba(212, 96, 42, 0.3);
+      color: var(--clay2);
+      border-radius: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .nav-btn:hover {
+      background: rgba(212, 96, 42, 0.3);
+      color: var(--linen);
+    }
+
+    /* ─── SLIDER ──────────────────────────────────────── */
+    .slider {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+      padding-top: 72px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ─── SLIDE 1 — PROBLÈME ──────────────────────────── */
+    #s1 {
+      background: var(--linen);
+    }
+
+    .s1-bg-shape {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 520px;
+      height: 100%;
+      background: linear-gradient(135deg, #F2EDE5 0%, #EBE2D6 100%);
+      clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    .s1-accent-line {
+      position: absolute;
+      top: 72px;
+      left: 0;
+      width: 5px;
+      height: calc(100% - 72px);
+      background: linear-gradient(to bottom, var(--clay), var(--amber), transparent);
+    }
+
+    .s1-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 52px 60px 40px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 96, 42, 0.1);
+      border: 1px solid rgba(212, 96, 42, 0.25);
+      color: var(--clay);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .slide-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--clay);
+      display: block;
+    }
+
+    .s1-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.08;
+      max-width: 540px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .s1-title em {
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .s1-subtitle {
+      font-size: 15px;
+      color: var(--ink3);
+      font-weight: 400;
+      max-width: 480px;
+      line-height: 1.65;
+      margin-top: 16px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    /* stat grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--sand);
+      padding: 20px 22px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(44, 26, 14, 0.1);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-num.orange {
+      color: var(--clay);
+    }
+
+    .stat-num.green {
+      color: var(--olive);
+    }
+
+    .stat-num.amber {
+      color: var(--amber);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink3);
+      margin-top: 6px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* problems list */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .prob-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--sand);
+      padding: 14px 16px;
+      transition: transform 0.2s;
+    }
+
+    .prob-item:hover {
+      transform: translateX(4px);
+    }
+
+    .prob-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .prob-icon.red {
+      background: #FEF2EE;
+    }
+
+    .prob-icon.amber {
+      background: #FEF7E8;
+    }
+
+    .prob-icon.blue {
+      background: #EEF5FE;
+    }
+
+    .prob-icon.green {
+      background: var(--olive-bg);
+    }
+
+    .prob-text h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .prob-text p {
+      font-size: 11.5px;
+      color: var(--ink3);
+      line-height: 1.5;
+    }
+
+    /* ─── SLIDE 2 — CANVAS ────────────────────────────── */
+    #s2 {
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    .s2-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .s2-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 44px 28px;
+    }
+
+    .s2-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .s2-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--linen);
+    }
+
+    .s2-title span {
+      color: var(--clay);
+    }
+
+    .s2-badge {
+      background: rgba(212, 96, 42, 0.15);
+      border: 1px solid rgba(212, 96, 42, 0.3);
+      color: var(--clay2);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* canvas grid */
+    .canvas-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-rows: 1fr 1fr auto;
+      grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr;
+      gap: 8px;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+
+    .c-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: background 0.25s, border-color 0.25s;
+      overflow: hidden;
+    }
+
+    .c-cell:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(212, 96, 42, 0.3);
+    }
+
+    .c-cell.span2-row {
+      grid-row: span 2;
+    }
+
+    .c-cell.vp {
+      background: rgba(212, 96, 42, 0.12);
+      border-color: rgba(212, 96, 42, 0.35);
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+
+    .c-cell.vp:hover {
+      background: rgba(212, 96, 42, 0.18);
+    }
+
+    .cell-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cell-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .c-clay {
+      color: var(--clay2);
+    }
+
+    .c-clay .cell-dot {
+      background: var(--clay2);
+    }
+
+    .c-olive {
+      color: var(--olive2);
+    }
+
+    .c-olive .cell-dot {
+      background: var(--olive2);
+    }
+
+    .c-sand {
+      color: var(--sand2);
+    }
+
+    .c-sand .cell-dot {
+      background: var(--sand2);
+    }
+
+    .c-amber {
+      color: var(--amber);
+    }
+
+    .c-amber .cell-dot {
+      background: var(--amber);
+    }
+
+    .c-linen {
+      color: var(--linen);
+    }
+
+    .c-linen .cell-dot {
+      background: var(--linen);
+    }
+
+    .c-cell ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .c-cell ul li {
+      font-size: 11px;
+      color: rgba(251, 247, 242, 0.68);
+      line-height: 1.45;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .c-cell ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: rgba(212, 96, 42, 0.5);
+      font-size: 9px;
+    }
+
+    .vp-text {
+      font-size: 11.5px;
+      color: rgba(251, 247, 242, 0.8);
+      line-height: 1.6;
+    }
+
+    .vp-section {
+      margin-bottom: 12px;
+    }
+
+    .vp-section-title {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clay2);
+      margin-bottom: 6px;
+    }
+
+    /* bottom row */
+    .canvas-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .bottom-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .bottom-cell-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bottom-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btag {
+      font-size: 10.5px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(251, 247, 242, 0.65);
+    }
+
+    /* ─── SLIDE 3 — TEAM ──────────────────────────────── */
+    #s3 {
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    .s3-top-bar {
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clay), var(--amber), var(--olive2), transparent);
+    }
+
+    .s3-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 48px 40px;
+      text-align: center;
+    }
+
+    .s3-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 16px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .s3-team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--linen);
+      line-height: 1;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .s3-team-name .k3l {
+      color: var(--clay);
+    }
+
+    .s3-team-sub {
+      font-size: 16px;
+      color: var(--ink3);
+      margin-top: 10px;
+      font-weight: 300;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .s3-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--clay), var(--amber));
+      border-radius: 2px;
+      margin: 28px auto;
+      animation: expandWidth 0.8s 0.35s ease both;
+    }
+
+    @keyframes expandWidth {
+      from {
+        width: 0;
+        opacity: 0;
+      }
+
+      to {
+        width: 60px;
+        opacity: 1;
+      }
+    }
+
+    .team-grid {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      align-items: flex-end;
+      margin-top: 8px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .team-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .member-photo-wrap {
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .team-member:hover .member-photo-wrap {
+      transform: translateY(-6px);
+    }
+
+    .member-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .team-member:hover .member-ring {
+      border-color: var(--clay);
+    }
+
+    .member-photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--ink2);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--clay2);
+      position: relative;
+    }
+
+    .member-photo.leader {
+      width: 120px;
+      height: 120px;
+      font-size: 32px;
+    }
+
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .member-glow {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 96, 42, 0.2) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .team-member:hover .member-glow {
+      opacity: 1;
+    }
+
+    .member-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--linen);
+    }
+
+    .member-role {
+      font-size: 11px;
+      color: var(--ink3);
+      margin-top: -10px;
+      font-weight: 400;
+    }
+
+    .s3-footer {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeUp 0.6s 0.6s ease both;
+    }
+
+    .s3-footer-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .s3-footer-text {
+      font-size: 12px;
+      color: var(--ink3);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Floating decorations */
+    .deco {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatDeco 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .deco1 {
+      width: 280px;
+      height: 280px;
+      top: 8%;
+      right: -80px;
+      background: rgba(212, 96, 42, 0.06);
+      animation-delay: 0s;
+    }
+
+    .deco2 {
+      width: 180px;
+      height: 180px;
+      bottom: 10%;
+      left: -60px;
+      background: rgba(92, 107, 46, 0.07);
+      animation-delay: -3s;
+    }
+
+    .deco3 {
+      width: 120px;
+      height: 120px;
+      top: 40%;
+      right: 12%;
+      background: rgba(212, 144, 42, 0.06);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatDeco {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-18px) scale(1.04);
+      }
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* slide number */
+    .slide-num {
+      position: fixed;
+      bottom: 28px;
+      right: 44px;
+      font-size: 11px;
+      color: var(--ink3);
+      z-index: 200;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Direct<span>Origin</span></div>
+    <div class="nav-dots">
+      <button class="nav-dot active" onclick="goTo(0)"></button>
+      <button class="nav-dot" onclick="goTo(1)"></button>
+      <button class="nav-dot" onclick="goTo(2)"></button>
+    </div>
+    <div class="nav-arrows">
+      <button class="nav-btn" onclick="prev()">← Préc.</button>
+      <button class="nav-btn" onclick="next()">Suiv. →</button>
+    </div>
+  </nav>
+
+  <!-- SLIDES -->
+  <div class="slider">
+
+    <!-- ══════════ SLIDE 1 ══════════ -->
+    <div class="slide active" id="s1">
+      <div class="s1-bg-shape"></div>
+      <div class="s1-accent-line"></div>
+      <div class="s1-inner">
+        <span class="slide-tag">Problème &amp; Contexte</span>
+        <h1 class="s1-title">Un secteur coopératif <em>sous-valorisé</em> au Maroc</h1>
+        <p class="s1-subtitle">Plus de 58 000 coopératives marocaines produisent des biens d'excellence — argan, safran,
+          miel, huile d'olive — mais vendent à travers des intermédiaires qui captent l'essentiel de la valeur.</p>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num orange">58 566</div>
+            <div class="stat-label">Coopératives enregistrées au Maroc en 2023 (ODCO)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num orange">60%</div>
+            <div class="stat-label">De la marge capturée par les intermédiaires</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num green">2,5%</div>
+            <div class="stat-label">Du PIB marocain représenté par l'ESS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num amber">5%</div>
+            <div class="stat-label">De la main-d'œuvre employée dans l'ESS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num green">80%+</div>
+            <div class="stat-label">Des coops dans l'agriculture, l'artisanat &amp; l'habitat</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num orange">+40%</div>
+            <div class="stat-label">Gain de revenus projeté par coopérative via DirectOrigin</div>
+          </div>
+        </div>
+
+        <div class="problems-grid">
+          <div class="prob-item">
+            <div class="prob-icon red">🔗</div>
+            <div class="prob-text">
+              <h4>Dépendance aux intermédiaires</h4>
+              <p>Les productrices rurales gagnent une infime fraction du prix final</p>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-icon amber">🌐</div>
+            <div class="prob-text">
+              <h4>Aucune présence digitale</h4>
+              <p>Pas de catalogue en ligne, pas de canal vers les acheteurs professionnels</p>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-icon blue">📊</div>
+            <div class="prob-text">
+              <h4>Zéro intelligence marché</h4>
+              <p>Aucun accès aux tendances de demande ni aux benchmarks de prix</p>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-icon green">🏦</div>
+            <div class="prob-text">
+              <h4>Exclusion financière</h4>
+              <p>Sans historique de transactions, aucun accès au micro-crédit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SLIDE 2 ══════════ -->
+    <div class="slide" id="s2">
+      <div class="s2-grain"></div>
+      <div class="deco deco1"></div>
+      <div class="deco deco2"></div>
+      <div class="s2-inner">
+        <div class="s2-header">
+          <h2 class="s2-title">Business Model <span>Canvas</span></h2>
+          <span class="s2-badge">DirectOrigin · Marché B2B IA</span>
+        </div>
+
+        <div class="canvas-wrap">
+
+          <!-- Partenaires clés -->
+          <div class="c-cell c-clay" style="grid-column:1; grid-row:1;">
+            <div class="cell-label c-clay"><span class="cell-dot"></span>Partenaires clés</div>
+            <ul>
+              <li>ODCO (Office du dvpt coop.)</li>
+              <li>Al Amana Microfinance</li>
+              <li>Distributeurs EU (Paris, Berlin…)</li>
+              <li>Hôtels &amp; restaurateurs marocains</li>
+              <li>OpenAI / Spring AI</li>
+              <li>Certifications biologiques</li>
+            </ul>
+          </div>
+
+          <!-- Activités clés -->
+          <div class="c-cell c-olive" style="grid-column:2; grid-row:1;">
+            <div class="cell-label c-olive"><span class="cell-dot"></span>Activités clés</div>
+            <ul>
+              <li>Opérations marketplace B2B</li>
+              <li>Développement IA (forecast, scoring)</li>
+              <li>Onboarding des coopératives</li>
+              <li>Acquisition acheteurs Pro</li>
+              <li>Génération fiches produits FR/EN/AR</li>
+            </ul>
+          </div>
+
+          <!-- VALEUR PROPOSÉE — centre -->
+          <div class="c-cell vp" style="grid-column:3; grid-row:1/3;">
+            <div class="cell-label c-clay"><span class="cell-dot"></span>Proposition de Valeur</div>
+            <div class="vp-section">
+              <div class="vp-section-title">Pour les coopératives</div>
+              <div class="vp-text">Vente B2B directe sans intermédiaires, outils IA accessibles, prévisions de demande,
+                CoopScore pour accès au micro-financement.</div>
+            </div>
+            <div class="vp-section">
+              <div class="vp-section-title">Pour les acheteurs</div>
+              <div class="vp-text">Fournisseurs marocains vérifiés, suggestions de prix IA, flux RFQ → commande rapide,
+                fiches produits bilingues.</div>
+            </div>
+            <div
+              style="margin-top:12px; padding: 10px 12px; background: rgba(212,96,42,0.12); border-radius: 8px; border: 1px solid rgba(212,96,42,0.2);">
+              <div
+                style="font-size:10px; font-weight:600; color: var(--clay2); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">
+                Impact clé</div>
+              <div style="font-size:11px; color:rgba(251,247,242,0.75); line-height:1.5;">+40% revenu / coop · 3× plus
+                rapide · 1ère identité financière rurale</div>
+            </div>
+          </div>
+
+          <!-- Relations clients -->
+          <div class="c-cell c-amber" style="grid-column:4; grid-row:1;">
+            <div class="cell-label c-amber"><span class="cell-dot"></span>Relations clients</div>
+            <ul>
+              <li>Self-service onboarding</li>
+              <li>Badge « Coopérative vérifiée »</li>
+              <li>Tableau de bord IA</li>
+              <li>CoopScore transparent</li>
+              <li>Support multilingue (FR/AR/EN)</li>
+            </ul>
+          </div>
+
+          <!-- Segments -->
+          <div class="c-cell c-linen span2-row" style="grid-column:5; grid-row:1/3;">
+            <div class="cell-label c-linen"><span class="cell-dot"></span>Segments clients</div>
+            <ul>
+              <li>🫙 Coopératives rurales (argan, safran, olive, miel, artisanat)</li>
+              <li>🏨 Hôtels &amp; restaurateurs professionnels</li>
+              <li>✈️ Distributeurs UE &amp; internationaux</li>
+              <li>📦 Exportateurs marocains</li>
+              <li>🏛️ Institutions ESS &amp; partenaires ODCO</li>
+            </ul>
+          </div>
+
+          <!-- Ressources clés -->
+          <div class="c-cell c-olive" style="grid-column:2; grid-row:2;">
+            <div class="cell-label c-olive"><span class="cell-dot"></span>Ressources clés</div>
+            <ul>
+              <li>Moteur IA (GPT-4o-mini)</li>
+              <li>Base de données coopératives</li>
+              <li>Algorithme CoopScore</li>
+              <li>Équipe dev &amp; commerciale</li>
+              <li>Réseau acheteurs Pro</li>
+            </ul>
+          </div>
+
+          <!-- Canaux -->
+          <div class="c-cell c-amber" style="grid-column:4; grid-row:2;">
+            <div class="cell-label c-amber"><span class="cell-dot"></span>Canaux</div>
+            <ul>
+              <li>Marketplace web B2B</li>
+              <li>Prospection directe acheteurs</li>
+              <li>Réseau ODCO / ESS</li>
+              <li>Salons &amp; foires commerciales</li>
+              <li>Marketing digital multilingue</li>
+            </ul>
+          </div>
+
+          <!-- Partenaires clés bas -->
+          <div class="c-cell c-clay" style="grid-column:1; grid-row:2;">
+            <div class="cell-label c-clay"><span class="cell-dot"></span>Impact ESS</div>
+            <ul>
+              <li>Femmes rurales autonomisées</li>
+              <li>Traçabilité origine garantie</li>
+              <li>Contribution PIB ESS (+2,5%)</li>
+              <li>Réduction inégalités géo.</li>
+            </ul>
+          </div>
+
+        </div><!-- end canvas-wrap -->
+
+        <div class="canvas-bottom">
+          <div class="bottom-cell-label c-clay"><span class="cell-dot"
+              style="background:var(--clay2);width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:6px;"></span><span
+              style="color:var(--clay2); font-size:9px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Structure
+              de coûts</span></div>
+          <div class="bottom-tags">
+            <span class="btag">API OpenAI</span>
+            <span class="btag">Infrastructure cloud</span>
+            <span class="btag">Onboarding terrain</span>
+            <span class="btag">Équipe commerciale</span>
+            <span class="btag">Dev &amp; maintenance</span>
+          </div>
+        </div>
+        <div class="bottom-cell">
+          <div class="bottom-cell-label c-olive"><span class="cell-dot"
+              style="background:var(--olive2);width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:6px;"></span><span
+              style="color:var(--olive2); font-size:9px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Sources
+              de revenus</span></div>
+          <div class="bottom-tags">
+            <span class="btag">Commission / transaction</span>
+            <span class="btag">SaaS outils IA</span>
+            <span class="btag">Listing premium</span>
+            <span class="btag">Licence CoopScore (micro-finance)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ SLIDE 3 ══════════ -->
+  <div class="slide" id="s3">
+    <div class="s3-top-bar"></div>
+    <div class="deco deco1"></div>
+    <div class="deco deco2"></div>
+    <div class="deco deco3"></div>
+    <div class="s3-inner">
+      <div class="s3-eyebrow">Morocco Innovation Hackathon 2025</div>
+      <div class="s3-team-name"><span class="k3l">K3L</span></div>
+      <div class="s3-team-sub">Keep Elevating &amp; Learning</div>
+      <div class="s3-divider"></div>
+
+      <div class="team-grid">
+
+        <div class="team-member">
+          <div class="member-photo-wrap">
+            <div class="member-glow"></div>
+            <div class="member-ring"></div>
+            <div class="member-photo">
+              <img
+                src="https://api.dicebear.com/9.x/initials/svg?seed=AK&backgroundColor=4A2E1A&textColor=E8834D&fontSize=38"
+                alt="AK" onerror="this.style.display='none'">
+              MAD
+            </div>
+          </div>
+          <div class="member-name">Mohamed Amine DINANI</div>
+          <div class="member-role">Full stack developer & Designer</div>
+        </div>
+
+        <div class="team-member">
+          <div class="member-photo-wrap">
+            <div class="member-glow"></div>
+            <div class="member-ring"></div>
+            <div class="member-photo">
+              <img
+                src="https://api.dicebear.com/9.x/initials/svg?seed=KM&backgroundColor=4A2E1A&textColor=E8834D&fontSize=38"
+                alt="KM" onerror="this.style.display='none'">
+              OA
+            </div>
+          </div>
+          <div class="member-name">Achraf OUCHCHATE</div>
+          <div class="member-role">Full Stack Developer</div>
+        </div>
+
+      </div>
+
+      <div
+        style="margin-top: 32px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.6s 0.55s ease both;">
+        <div
+          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 100px; padding: 6px 16px; font-size: 12px; color: rgba(251,247,242,0.5);">
+          🌿 DirectOrigin</div>
+        <div
+          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 100px; padding: 6px 16px; font-size: 12px; color: rgba(251,247,242,0.5);">
+          🤖 Spring AI · GPT-4o-mini</div>
+        <div
+          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 100px; padding: 6px 16px; font-size: 12px; color: rgba(251,247,242,0.5);">
+          🇲🇦 Hackathon ESS 2025</div>
+        <div
+          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 100px; padding: 6px 16px; font-size: 12px; color: rgba(251,247,242,0.5);">
+          ☕ Angular 17 · Java 21</div>
+      </div>
+
+      <div class="s3-footer">
+        <div class="s3-footer-line"></div>
+        <div class="s3-footer-text">"Le marché direct des coopératives marocaines"</div>
+        <div class="s3-footer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end slider -->
+
+  <div class="slide-num" id="slideNum">01 / 03</div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    const numEl = document.getElementById('slideNum');
+    let cur = 0;
+
+    function goTo(n) {
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+      numEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      // re-trigger animations
+      slides[cur].querySelectorAll('[style*="animation"]').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+
+    function next() { goTo(cur + 1); }
+    function prev() { goTo(cur - 1); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
+    });
+
+    // touch swipe
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+    });
+  </script>
+</body>
+
+</html>

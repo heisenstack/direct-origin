@@ -18,6 +18,9 @@ public class ProductDto {
     private String imageUrl;
     private String aiSheetFr;
     private String aiSheetEn;
+    private String aiSheetEs;
+    private String aiSheetDe;
+    private String aiSheetAr;
     private Boolean active;
     private CooperativeDto cooperative;
 }

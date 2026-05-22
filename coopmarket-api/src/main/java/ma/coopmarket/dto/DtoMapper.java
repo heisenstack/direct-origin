@@ -11,10 +11,12 @@ import ma.coopmarket.domain.user.User;
  */
 public final class DtoMapper {
 
-    private DtoMapper() {}
+    private DtoMapper() {
+    }
 
     public static UserDto toUserDto(User user) {
-        if (user == null) return null;
+        if (user == null)
+            return null;
         return UserDto.builder()
                 .id(user.getId())
                 .email(user.getEmail())
@@ -25,7 +27,8 @@ public final class DtoMapper {
     }
 
     public static CooperativeDto toCooperativeDto(Cooperative coop) {
-        if (coop == null) return null;
+        if (coop == null)
+            return null;
         return CooperativeDto.builder()
                 .id(coop.getId())
                 .name(coop.getName())
@@ -36,11 +39,16 @@ public final class DtoMapper {
                 .logoUrl(coop.getLogoUrl())
                 .coopScore(coop.getCoopScore())
                 .verified(coop.getVerified())
+                .phone(coop.getPhone())
+                .membersNumber(coop.getMembersNumber())
+                .category(coop.getCategory())
+                .email(coop.getUser().getEmail())
                 .build();
     }
 
     public static ProductDto toProductDto(Product product) {
-        if (product == null) return null;
+        if (product == null)
+            return null;
         return ProductDto.builder()
                 .id(product.getId())
                 .name(product.getName())
@@ -52,13 +60,17 @@ public final class DtoMapper {
                 .imageUrl(product.getImageUrl())
                 .aiSheetFr(product.getAiSheetFr())
                 .aiSheetEn(product.getAiSheetEn())
+                .aiSheetEs(product.getAiSheetEs())
+                .aiSheetDe(product.getAiSheetDe())
+                .aiSheetAr(product.getAiSheetAr())
                 .active(product.getActive())
                 .cooperative(toCooperativeDto(product.getCooperative()))
                 .build();
     }
 
     public static RfqDto toRfqDto(Rfq rfq) {
-        if (rfq == null) return null;
+        if (rfq == null)
+            return null;
         return RfqDto.builder()
                 .id(rfq.getId())
                 .quantity(rfq.getQuantity())
@@ -73,7 +85,8 @@ public final class DtoMapper {
     }
 
     public static OrderDto toOrderDto(Order order) {
-        if (order == null) return null;
+        if (order == null)
+            return null;
         return OrderDto.builder()
                 .id(order.getId())
                 .totalPrice(order.getTotalPrice())

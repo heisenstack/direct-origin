@@ -10,6 +10,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +21,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final CooperativeRepository cooperativeRepository;
+    private final Logger log = LoggerFactory.getLogger(this.getClass());
 
     /**
      * Register a new user. Validates uniqueness and encodes password.
@@ -48,12 +51,12 @@ public class UserService {
                 .phone(request.getPhone())
                 .build();
 
-        user = userRepository.save(user);
-        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+        User savedUser = userRepository.save(user);
+        String token = jwtUtil.generateToken(savedUser.getEmail(), savedUser.getRole().name());
 
         return LoginResponse.builder()
                 .token(token)
-                .user(DtoMapper.toUserDto(user))
+                .user(DtoMapper.toUserDto(savedUser))
                 .build();
     }
 
@@ -96,10 +99,12 @@ public class UserService {
 
         user = userRepository.save(user);
         cooperativeRepository.save(coop);
+        log.info("Saved user: {}", user.getFullName());
         String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
 
         return LoginResponse.builder()
                 .token(token)
+                .user(DtoMapper.toUserDto(user))
                 .build();
     }
 

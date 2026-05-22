@@ -52,6 +52,15 @@ public class Product {
     @Column(name = "ai_sheet_en", columnDefinition = "TEXT")
     private String aiSheetEn;
 
+    @Column(name = "ai_sheet_es", columnDefinition = "TEXT")
+    private String aiSheetEs;
+
+    @Column(name = "ai_sheet_de", columnDefinition = "TEXT")
+    private String aiSheetDe;
+
+    @Column(name = "ai_sheet_ar", columnDefinition = "TEXT")
+    private String aiSheetAr;
+
     @Builder.Default
     private Boolean active = true;
 

@@ -1,22 +1,27 @@
 package ma.coopmarket.ai;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ma.coopmarket.domain.cooperative.Cooperative;
-import ma.coopmarket.domain.cooperative.CooperativeRepository;
+// import ma.coopmarket.domain.cooperative.CooperativeRepository;
 import ma.coopmarket.domain.product.Product;
 import ma.coopmarket.domain.product.ProductRepository;
 import ma.coopmarket.domain.product.ProductService;
+import ma.coopmarket.dto.DtoMapper;
 import ma.coopmarket.dto.ProductDto;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.*;
 
 /**
- * Spring AI facade — all LLM calls for product sheets, pricing, and CoopScore insights.
+ * Spring AI facade — all LLM calls for product sheets, pricing, and CoopScore
+ * insights.
  * Responses are cached in the database to avoid repeated API costs.
  */
 @Slf4j
@@ -26,21 +31,32 @@ public class AiService {
 
     private final ChatClient.Builder chatClientBuilder;
     private final ProductRepository productRepository;
-    private final CooperativeRepository cooperativeRepository;
-    private final ProductService productService;
+    // private final CooperativeRepository cooperativeRepository;
+    // private final ProductService productService;
 
     /**
      * Generate professional product sheets in French and English using AI.
      * Saves results to product.aiSheetFr and product.aiSheetEn.
      * If sheets already exist, returns cached version.
      */
+
+    @Value("${spring.ai.openai.api-key}")
+    private String apiKey;
+
+    @PostConstruct
+    public void check() {
+        log.info(">>> API Key loaded: {}", apiKey.substring(0, 10));
+    }
+
     public ProductDto generateProductSheet(Long productId) {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
 
         // Return cached sheets if already generated
         if (product.getAiSheetFr() != null && !product.getAiSheetFr().isBlank()) {
-            return productService.getById(productId);
+            // return productService.getById(productId);
+
+            return DtoMapper.toProductDto(product);
         }
 
         Cooperative coop = product.getCooperative();
@@ -49,64 +65,165 @@ public class AiService {
 
         try {
             ChatClient chatClient = chatClientBuilder.build();
-
             // Generate French sheet
-            String frenchPrompt = String.format("""
+            String promptFr = String.format("""
                     Génère une fiche produit professionnelle en français pour un marketplace B2B.
-                    
+
+                    IMPORTANT:
+                    - Titre: nom original + traduction en français entre parenthèses
+                    - Utilise la traduction en français dans la description
+                    - Garde l’identité marocaine artisanale
+
                     Produit: %s
                     Catégorie: %s
                     Description: %s
                     Prix unitaire: %.2f MAD/%s
                     Coopérative: %s
                     Région: %s
-                    
-                    La fiche doit inclure:
-                    - Titre avec le nom du produit en gras
-                    - Description détaillée (origine, procédé de fabrication)
+
+                    Inclure:
+                    - Titre
+                    - Description détaillée
                     - Points forts / certifications
                     - Utilisations recommandées
                     - Conditions de stockage
-                    
-                    Format: Markdown avec des titres et listes à puces. Maximum 300 mots.
-                    """,
-                    product.getName(), product.getCategory(), product.getDescription(),
+
+                    Format Markdown, max 350 mots.
+                    """, product.getName(), product.getCategory(), product.getDescription(),
                     product.getPricePerUnit(), product.getUnit(), coopName, coopRegion);
 
-            String sheetFr = chatClient.prompt().user(frenchPrompt).call().content();
-
             // Generate English sheet
-            String englishPrompt = String.format("""
-                    Generate a professional product sheet in English for a B2B marketplace.
-                    
+            String promptEn = String.format("""
+                    Generate a professional B2B product sheet in English.
+
+                    IMPORTANT:
+                    - Title: original name + English translation in parentheses
+                    - Use translated name throughout the description
+                    - Keep Moroccan artisanal identity
+
                     Product: %s
                     Category: %s
                     Description: %s
                     Unit price: %.2f MAD/%s
                     Cooperative: %s
                     Region: %s
-                    
-                    The sheet should include:
-                    - Bold product title
-                    - Detailed description (origin, production process)
+
+                    Include:
+                    - Title
+                    - Detailed description
                     - Key features / certifications
                     - Recommended uses
                     - Storage conditions
-                    
-                    Format: Markdown with headers and bullet points. Maximum 300 words.
-                    """,
-                    product.getName(), product.getCategory(), product.getDescription(),
+
+                    Markdown format, max 350 words.
+                    """, product.getName(), product.getCategory(), product.getDescription(),
                     product.getPricePerUnit(), product.getUnit(), coopName, coopRegion);
 
-            String sheetEn = chatClient.prompt().user(englishPrompt).call().content();
+            // Generate Spanish sheet
+            String promptEs = String.format("""
+                    Genera una ficha profesional de producto en español para un marketplace B2B.
 
-            return productService.updateAiSheets(productId, sheetFr, sheetEn);
+                    IMPORTANTE:
+                    - Título: nombre original + traduction en espagnol entre paréntesis
+                    - Usa el nombre traducido en la descripción
+                    - Mantén identidad artesanal marroquí
+
+                    Producto: %s
+                    Categoría: %s
+                    Descripción: %s
+                    Precio unitario: %.2f MAD/%s
+                    Cooperativa: %s
+                    Región: %s
+
+                    Incluye:
+                    - Título
+                    - Descripción detallada
+                    - Características principales
+                    - Usos recomendados
+                    - Condiciones de almacenamiento
+
+                    Formato Markdown, máximo 350 palabras.
+                    """, product.getName(), product.getCategory(), product.getDescription(),
+                    product.getPricePerUnit(), product.getUnit(), coopName, coopRegion);
+
+            // Generate German sheet
+            String promptDe = String.format("""
+                    Erstelle ein professionelles B2B-Produktblatt auf Deutsch.
+
+                    WICHTIG:
+                    - Titel: Originalname + allemande traduction in Klammern
+                    - Verwende den übersetzten Namen in der Beschreibung
+                    - Bewahre die marokkanische Handwerksidentität
+
+                    Produkt: %s
+                    Kategorie: %s
+                    Beschreibung: %s
+                    Einzelpreis: %.2f MAD/%s
+                    Kooperative: %s
+                    Region: %s
+
+                    Enthalten:
+                    - Titel
+                    - Beschreibung
+                    - Hauptmerkmale / Zertifizierungen
+                    - Verwendung
+                    - Lagerbedingungen
+
+                    Markdown Format, max. 350 Wörter.
+                    """, product.getName(), product.getCategory(), product.getDescription(),
+                    product.getPricePerUnit(), product.getUnit(), coopName, coopRegion);
+
+            // Generate Arabic sheet
+            String promptAr = String.format("""
+                    أنشئ بطاقة منتج احترافية باللغة العربية لسوق B2B.
+
+                    مهم:
+                    - العنوان: الاسم الأصلي + الترجمة العربية بين قوسين
+                    - استخدام الاسم المترجم في الوصف
+                    - الحفاظ على الهوية المغربية الحرفية
+
+                    المنتج: %s
+                    الفئة: %s
+                    الوصف: %s
+                    السعر: %.2f درهم/%s
+                    التعاونية: %s
+                    المنطقة: %s
+
+                    يجب أن تتضمن:
+                    - العنوان
+                    - وصف تفصيلي
+                    - المميزات / الشهادات
+                    - الاستخدامات
+                    - شروط التخزين
+
+                    تنسيق Markdown، الحد الأقصى 350 كلمة.
+                    """, product.getName(), product.getCategory(), product.getDescription(),
+                    product.getPricePerUnit(), product.getUnit(), coopName, coopRegion);
+
+            String sheetFr = chatClient.prompt().user(promptFr).call().content();
+            String sheetEn = chatClient.prompt().user(promptEn).call().content();
+            String sheetEs = chatClient.prompt().user(promptEs).call().content();
+            String sheetDe = chatClient.prompt().user(promptDe).call().content();
+            String sheetAr = chatClient.prompt().user(promptAr).call().content();
+            log.info("Sheet Fr: {}", sheetFr);
+            log.info("Sheet En: {}", sheetEn);
+            log.info("Sheet Es: {}", sheetEs);
+            log.info("Sheet De: {}", sheetDe);
+            log.info("Sheet Ar: {}", sheetAr);
+
+            return updateAiSheets(productId, sheetFr, sheetEn, sheetEs, sheetDe, sheetAr);
 
         } catch (Exception e) {
             log.error("AI sheet generation failed for product {}: {}", productId, e.getMessage());
+            Throwable cause = e;
+            while (cause.getCause() != null) {
+                cause = cause.getCause();
+            }
+            log.error("Root cause: {}", cause.getMessage());
             // Return a fallback generated sheet
-            String fallbackFr = String.format("**%s**\n\nProduit de qualité supérieure de la coopérative %s, région %s.\n\n" +
-                    "- Catégorie: %s\n- Prix: %.2f MAD/%s\n- %s",
+            String fallbackFr = String.format(
+                    "**%s**\n\nProduit de qualité supérieure de la coopérative %s, région %s.\n\n" +
+                            "- Catégorie: %s\n- Prix: %.2f MAD/%s\n- %s",
                     product.getName(), coopName, coopRegion,
                     product.getCategory(), product.getPricePerUnit(), product.getUnit(),
                     product.getDescription() != null ? product.getDescription() : "");
@@ -117,7 +234,25 @@ public class AiService {
                     product.getCategory(), product.getPricePerUnit(), product.getUnit(),
                     product.getDescription() != null ? product.getDescription() : "");
 
-            return productService.updateAiSheets(productId, fallbackFr, fallbackEn);
+            String fallbackEs = String.format("**%s**\n\nProducto premium de la cooperativa %s, región %s.\n\n" +
+                    "- Categoría: %s\n- Precio: %.2f MAD/%s\n- %s",
+                    product.getName(), coopName, coopRegion,
+                    product.getCategory(), product.getPricePerUnit(), product.getUnit(),
+                    product.getDescription() != null ? product.getDescription() : "");
+
+            String fallbackDe = String.format("**%s**\n\nPremium-Produkt von %s Kooperative, %s Region.\n\n" +
+                    "- Kategorie: %s\n- Preis: %.2f MAD/%s\n- %s",
+                    product.getName(), coopName, coopRegion,
+                    product.getCategory(), product.getPricePerUnit(), product.getUnit(),
+                    product.getDescription() != null ? product.getDescription() : "");
+
+            String fallbackAr = String.format("**%s**\n\nمنتج فاخر من تعاونية %s، منطقة %s.\n\n" +
+                    "- الفئة: %s\n- السعر: %.2f درهم/%s\n- %s",
+                    product.getName(), coopName, coopRegion,
+                    product.getCategory(), product.getPricePerUnit(), product.getUnit(),
+                    product.getDescription() != null ? product.getDescription() : "");
+
+            return updateAiSheets(productId, fallbackFr, fallbackEn, fallbackEs, fallbackDe, fallbackAr);
         }
     }
 
@@ -154,7 +289,7 @@ public class AiService {
 
         String rationale = String.format(
                 "Based on market benchmarks for %s %s at %d%s volume, " +
-                "with current seasonal demand. Volume discount applied: %.0f%%-%.0f%%.",
+                        "with current seasonal demand. Volume discount applied: %.0f%%-%.0f%%.",
                 product.getCategory() != null ? product.getCategory().toLowerCase() : "standard",
                 product.getName(), quantity, product.getUnit(),
                 minDiscount * 100, maxDiscount * 100);
@@ -165,5 +300,23 @@ public class AiService {
         result.put("unit", "MAD/" + product.getUnit());
         result.put("rationale", rationale);
         return result;
+    }
+
+    /**
+     * Update AI-generated sheets on a product — called by AiService after
+     * generation.
+     */
+    @Transactional
+    public ProductDto updateAiSheets(Long productId, String sheetFr, String sheetEn, String sheetEs, String sheetDe,
+            String sheetAr) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
+        product.setAiSheetFr(sheetFr);
+        product.setAiSheetEn(sheetEn);
+        product.setAiSheetEs(sheetEs);
+        product.setAiSheetDe(sheetDe);
+        product.setAiSheetAr(sheetAr);
+        product = productRepository.save(product);
+        return DtoMapper.toProductDto(product);
     }
 }

@@ -14,12 +14,11 @@ public interface CooperativeRepository extends JpaRepository<Cooperative, Long> 
     Optional<Cooperative> findByUserId(Long userId);
 
     @Query("SELECT c FROM Cooperative c WHERE c.verified = true " +
-           "AND (:region IS NULL OR c.region = :region) " +
-           "AND (:category IS NULL OR c.productCategory = :category)")
+            "AND (:region IS NULL OR c.region = :region) " +
+            "AND (:category IS NULL OR c.productCategory = :category)")
     List<Cooperative> findAllVerifiedWithFilters(
             @Param("region") String region,
-            @Param("category") String category
-    );
+            @Param("category") String category);
 
     List<Cooperative> findByVerifiedTrue();
 }

@@ -295,14 +295,19 @@ Authentication uses **Bearer JWT tokens** in the `Authorization` header.
 | `POST` | `/api/auth/login` | Login. Body: `{ email, password }`. Returns `{ token, user }`. | Public |
 | `GET` | `/api/auth/me` | Get authenticated user's profile. | JWT |
 
-**Register request body:**
+**Register request body (cooperative user):**
 ```json
 {
   "email": "fatima@tizougarine.ma",
   "password": "securepassword",
   "fullName": "Fatima Ait Benhaddou",
   "phone": "+212600000000",
-  "role": "COOP"
+  "role": "COOP",
+  "name": "Tizougarine",
+  "region": "Souss-Massa",
+  "description": "Cooperative of argan oil producers",
+  "membersNumber": 15,
+  "category": "Argan Oil"
 }
 ```
 

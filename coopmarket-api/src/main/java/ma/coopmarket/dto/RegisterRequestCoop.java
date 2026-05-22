@@ -35,8 +35,8 @@ public class RegisterRequestCoop {
     @NotBlank(message = "Description is required")
     private String description;
 
-@NotNull(message = "Number of members is required")
-@Min(value = 1, message = "The cooperative must have at least 1 member")
+    @NotNull(message = "Number of members is required")
+    @Min(value = 1, message = "The cooperative must have at least 1 member")
     private Long membersNumber;
 
     @NotBlank(message = "Category is required")

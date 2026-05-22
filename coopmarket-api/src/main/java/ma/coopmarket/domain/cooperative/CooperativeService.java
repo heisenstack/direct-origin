@@ -69,7 +69,9 @@ public class CooperativeService {
     @Transactional
     public CooperativeDto create(String email, CooperativeRequest request) {
         User user = userService.findByEmail(email);
-
+        // if (user == null) {
+        //     user = userService.register(email, request.getPassword(), request.getFullName(), request.getPhone(), UserRole.COOP);
+        // }
         if (user.getRole() != UserRole.COOP) {
             throw new AccessDeniedException("Only COOP users can create a cooperative profile");
         }
@@ -88,6 +90,7 @@ public class CooperativeService {
         coop.setCertificationsList(request.getCertifications());
 
         coop = cooperativeRepository.save(coop);
+        
         return DtoMapper.toCooperativeDto(coop);
     }
 

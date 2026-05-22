@@ -18,10 +18,11 @@ spring:
     locations: classpath:db/migration
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY:sk-placeholder}
+      api-key: ${GEMINI_API_KEY}
+      base-url: https://api.groq.com/openai
       chat:
         options:
-          model: gpt-4o-mini
+          model: llama-3.1-8b-instant
           temperature: 0.3
   servlet:
     multipart:
